@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Анкета участницы · WISDOM Созвездие</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fffdfb;
+  --ink: #383330;
+  --muted: #665c54;
+  --border: #a79a8d;
+  --line: #e9e0d7;
+  --gold: #f0c66e;
+  --focus: #865c20;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.55 system-ui, sans-serif; }
+header { border-bottom: 1px solid var(--line); }
+.frame { max-width: 740px; margin: 0 auto; padding-inline: clamp(18px, 5vw, 44px); }
+.brand { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 20px; padding-block: 8px; }
+.brand span { font-size: .94rem; font-weight: 650; letter-spacing: .16em; }
+.brand a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-underline-offset: 3px; }
+.brand a:hover, .brand a:active { color: var(--ink); }
+main { padding-block: 34px 60px; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.13; font-weight: 400; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.3rem); margin: 0 0 15px; }
+h2 { font-size: 1.8rem; margin: 0 0 14px; }
+p { margin: 0 0 16px; }
+.intro { max-width: 62ch; color: var(--muted); }
+section, .actions { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 28px; }
+fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+fieldset + fieldset { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; }
+legend { font-weight: 650; padding: 0; }
+.fields { display: grid; gap: 15px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
+.field { display: grid; gap: 5px; min-width: 0; }
+label { font-weight: 570; }
+small { color: var(--muted); font-size: .875rem; line-height: 1.45; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input:not([type=checkbox]), select, textarea {
+  width: 100%; min-width: 0; padding: 9px 11px; border: 1px solid var(--border);
+  border-radius: 4px; background: #fff; min-height: 45px;
+}
+input[type=file] { font-size: .9rem; }
+textarea { resize: vertical; min-height: 85px; }
+::placeholder { color: #71685e; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.check { display: flex; align-items: start; gap: 10px; padding-block: 6px; }
+.check input { margin-top: .35em; width: 19px; height: 19px; flex: none; accent-color: var(--focus); }
+.check label { font-weight: 450; }
+.choices { display: flex; gap: 4px 16px; flex-wrap: wrap; }
+button {
+  cursor: pointer; border: 1px solid var(--border); border-radius: 4px;
+  background: transparent; padding: 9px 15px; min-height: 44px; font-weight: 600;
+}
+button:hover { background: #f8f0e8; }
+button:active { background: #eddfd1; }
+button.primary { background: var(--gold); border-color: #aa7d31; }
+button.primary:hover { background: #edbd58; }
+button.primary:active { background: #dfa94a; }
+button:disabled { opacity: .65; cursor: default; }
+.offer-title { margin-bottom: 14px; }
+.remove { justify-self: start; }
+#add, .primary { margin-top: 12px; }
+#status { margin: 12px 0 0; }
+#status:empty { margin: 0; }
+.error { color: #9b2822; }
+@media (max-width: 480px) { .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="brand frame"><span>WISDOM · СОЗВЕЗДИЕ</span><a href="./">Вернуться в каталог</a></div></header>
+<main class="frame">
+  <h1>Анкета для каталога</h1>
+  <p class="intro">Расскажите о себе и добавьте предложения, которые покупатели смогут у вас заказать. Поля со звёздочкой обязательны.</p>
+  <form id="application">
+    <section aria-labelledby="profile-title">
+      <h2 id="profile-title">О вас</h2>
+      <div class="fields">
+        <div class="pair">
+          <div class="field"><label for="name">Имя и фамилия *</label><input id="name" name="name" autocomplete="name" maxlength="120" required></div>
+          <div class="field"><label for="role">Деятельность или название бренда *</label><input id="role" name="role" maxlength="120" required></div>
+        </div>
+        <div class="field"><label for="bio">Чем вы занимаетесь и кому помогаете? *</label><textarea id="bio" name="bio" maxlength="500" required></textarea><small>Достаточно 2–3 предложений.</small></div>
+        <div class="field"><label for="portrait">Фото для карточки *</label><input id="portrait" name="portrait" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" aria-describedby="portrait-help" required><small id="portrait-help">Лучше вертикальный портрет. JPG, PNG, WebP или HEIC. До 10 МБ на фото.</small></div>
+        <div class="field"><label for="contact">Публичная ссылка для связи *</label><input id="contact" name="contact" type="url" maxlength="1000" placeholder="https://…" required><small>Мессенджер, форма заказа или магазин. Ссылка будет видна покупателям.</small></div>
+        <div class="field"><label for="website">Сайт или страница о вас</label><input id="website" name="website" type="url" maxlength="1000" placeholder="https://…"></div>
+      </div>
+    </section>
+    <section aria-labelledby="offers-title">
+      <h2 id="offers-title">Что у вас можно заказать</h2>
+      <p class="intro">Заполните отдельный блок для каждого товара, сертификата или услуги. Начните с предложения, которое вы готовы принимать сейчас.</p>
+      <div id="offers"></div>
+      <button type="button" id="add">Добавить предложение</button>
+    </section>
+    <section aria-labelledby="extra-title">
+      <h2 id="extra-title">Дополнительно</h2>
+      <div class="fields">
+        <div class="field"><label for="privilege">Условия для участниц WISDOM</label><textarea id="privilege" name="privilege" maxlength="400"></textarea><small>Если есть подарок, скидка или другое преимущество, укажите, как его получить и до какого дня оно действует.</small></div>
+        <div class="field"><label for="editor-contact">Контакт для редактора</label><input id="editor-contact" name="editorContact" autocomplete="off" maxlength="250"><small>Заполните, если для согласования карточки удобен другой контакт. Он останется у редактора.</small></div>
+        <div class="check"><input id="approval" name="approval" type="checkbox" required><label for="approval">Разрешаю показать в открытом каталоге указанные мною публичные контакты, описания и фотографии. Подтверждаю, что могу разрешить использование этих фотографий. *</label></div>
+      </div>
+    </section>
+    <div class="actions">
+      <p class="intro">Ответы и фото сохраняются одним файлом. Скачайте его и отправьте редактору каталога личным сообщением.</p>
+      <noscript><p>Чтобы сохранить анкету с фотографиями, откройте её в браузере с включённым JavaScript.</p></noscript>
+      <button class="primary" type="submit" disabled>Скачать заполненную анкету</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</main>
+<template id="offer">
+  <fieldset>
+    <legend class="offer-title"></legend>
+    <div class="fields">
+      <div class="pair">
+        <div class="field"><label>Название предложения *</label><input name="title" maxlength="150" required></div>
+        <div class="field"><label>Вид предложения *</label><select name="kind" required>
+          <option value="">Выберите вид</option><option>Товар</option><option>Подарочный сертификат</option><option>Услуга</option><option>Обучение или консультация</option>
+        </select></div>
+      </div>
+      <div class="field"><label>Что входит и кому подойдёт? *</label><textarea name="description" maxlength="600" required></textarea></div>
+      <div class="pair">
+        <div class="field"><label>Цена, от какой суммы или по запросу *</label><input name="price" maxlength="100" placeholder="Например, от 3 000 ₽" required></div>
+        <div class="field"><label>Как получить? *</label><select name="fulfillment" required>
+          <option value="">Выберите формат</option><option>В электронном виде</option><option>Доставка</option><option>Самовывоз</option><option>Личная встреча</option><option>Несколько вариантов</option>
+        </select></div>
+      </div>
+      <div class="field"><label>Где и в какой срок можно получить? *</label><input name="availability" maxlength="250" placeholder="Например, электронный сертификат в день оплаты" required></div>
+      <div class="field"><label>Поводы и получатели</label><input name="occasions" maxlength="250" placeholder="Например, Новый год, день рождения, коллеге"></div>
+      <div class="field"><label>Условия подарка</label><textarea name="giftTerms" maxlength="500" placeholder="Срок действия сертификата, упаковка, открытка или условия доставки"></textarea></div>
+      <div class="field"><label>Фото предложения</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"><small>Фото товара, упаковки или пример сертификата. До 10 МБ.</small></div>
+      <div class="field"><label>Ссылка на заказ этого предложения</label><input name="orderUrl" type="url" maxlength="1000" placeholder="https://…"><small>Если оставить пустой, используем вашу публичную ссылку для связи.</small></div>
+      <button type="button" class="remove">Убрать предложение</button>
+    </div>
+  </fieldset>
+</template>
+<script>
+const form = document.getElementById('application');
+const offers = document.getElementById('offers');
+const add = document.getElementById('add');
+const status = document.getElementById('status');
+const submit = form.querySelector('[type=submit]');
+const maxPhoto = 10 * 1024 * 1024;
+const maxTotal = 25 * 1024 * 1024;
+let offerId = 0;
+
+function updateOfferLabels() {
+  const rows = [...offers.children];
+  rows.forEach((row, index) => {
+    row.querySelector('legend').textContent = 'Предложение ' + (index + 1);
+    const remove = row.querySelector('.remove');
+    remove.hidden = rows.length === 1;
+    remove.setAttribute('aria-label', 'Убрать предложение ' + (index + 1));
+  });
+}
+
+function addOffer(focus = false) {
+  const row = document.getElementById('offer').content.firstElementChild.cloneNode(true);
+  const id = ++offerId;
+  row.querySelectorAll('.field').forEach(field => {
+    const control = field.querySelector('[name]');
+    control.id = 'offer-' + id + '-' + control.name;
+    field.querySelector('label').htmlFor = control.id;
+    const hint = field.querySelector('small');
+    if (hint) {
+      hint.id = control.id + '-hint';
+      control.setAttribute('aria-describedby', hint.id);
+    }
+  });
+  row.querySelector('.remove').addEventListener('click', () => {
+    const nextAction = row.previousElementSibling?.querySelector('[name=title]') || add;
+    row.remove();
+    updateOfferLabels();
+    nextAction.focus();
+  });
+  offers.append(row);
+  updateOfferLabels();
+  if (focus) row.querySelector('input').focus();
+}
+
+function readPhoto(file) {
+  if (!file) return null;
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve({ name: file.name, dataUrl: reader.result });
+    reader.onerror = () => reject(new Error('Не удалось прочитать фото. Выберите его ещё раз.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+form.addEventListener('input', event => {
+  if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
+});
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  status.textContent = '';
+  status.classList.remove('error');
+  for (const input of form.querySelectorAll('input, textarea')) {
+    const value = input.value.trim();
+    const file = input.files?.[0];
+    if (input.required && !value && input.type !== 'checkbox') {
+      input.setCustomValidity('Заполните это поле.');
+    } else if (input.type === 'url' && value && !/^https?:\/\//i.test(value)) {
+      input.setCustomValidity('Укажите ссылку, которая начинается с https:// или http://.');
+    } else if (file && (file.size > maxPhoto || !/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name))) {
+      input.setCustomValidity('Выберите JPG, PNG, WebP или HEIC до 10 МБ.');
+    }
+  }
+  if (!form.reportValidity()) return;
+  const bytes = [...form.querySelectorAll('input[type=file]')].reduce((size, input) => size + (input.files[0]?.size || 0), 0);
+  if (bytes > maxTotal) {
+    status.classList.add('error');
+    status.textContent = 'Общий размер фотографий больше 25 МБ. Выберите фотографии меньшего размера.';
+    return;
+  }
+  submit.disabled = true;
+  status.textContent = 'Готовим файл…';
+  try {
+    const value = id => document.getElementById(id).value.trim();
+    const profile = {
+      name: value('name'), role: value('role'), description: value('bio'),
+      contact: value('contact'), website: value('website'), privilege: value('privilege'),
+      portrait: await readPhoto(document.getElementById('portrait').files[0])
+    };
+    const entries = await Promise.all([...offers.children].map(async row => {
+      const offer = Object.fromEntries([...row.querySelectorAll('[name]:not([type=file])')]
+        .map(control => [control.name, control.value.trim()]));
+      offer.photo = await readPhoto(row.querySelector('[name=photo]').files[0]);
+      return offer;
+    }));
+    const payload = { version: 1, profile, offers: entries, editor: {
+      contact: value('editor-contact'), publicationApproved: document.getElementById('approval').checked
+    } };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Анкета WISDOM — ' + profile.name.replace(/[\\/:*?"<>|]/g, '_') + '.json';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    status.textContent = 'Файл готов. Если браузер попросит выбрать папку, сохраните его и отправьте редактору.';
+  } catch (error) {
+    status.classList.add('error');
+    status.textContent = error.message || 'Файл не удалось подготовить. Попробуйте снова.';
+  } finally {
+    submit.disabled = false;
+  }
+});
+add.addEventListener('click', () => addOffer(true));
+addOffer();
+submit.disabled = false;
+</script>
+</body>
+</html>
