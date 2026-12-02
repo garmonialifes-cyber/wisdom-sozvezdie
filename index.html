@@ -26,6 +26,8 @@ html{scroll-behavior:smooth}
 body{background:var(--milk);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:is(button,a):focus-visible{outline:2px solid #8a501e;outline-offset:2px}
+.rubric:active,.hints button:active{background:var(--sand)}
 img{display:block;max-width:100%}
 .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
 .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--grey);font-weight:400}
@@ -46,7 +48,7 @@ nav .join{color:var(--camel)}
 
 /* ---------- intro ---------- */
 .intro{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.intro .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,90px);align-items:end;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(36px,4.5vw,60px)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,90px);align-items:end;padding-block:clamp(28px,4vw,52px)}
 .intro h1{font-weight:300;font-size:clamp(38px,4.4vw,64px);line-height:1.04;letter-spacing:-.012em;margin:20px 0 20px}
 .intro h1 em{font-family:var(--serif);font-style:italic;font-weight:300;color:var(--camel);letter-spacing:0}
 .lead{max-width:600px;color:var(--grey);font-size:17px}
@@ -70,7 +72,7 @@ nav .join{color:var(--camel)}
 .hints button:hover{color:var(--ink);border-color:var(--camel)}
 
 /* ---------- catalog ---------- */
-.catalog .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(30px,4.5vw,72px);padding-top:clamp(36px,4vw,56px);padding-bottom:clamp(80px,9vw,130px)}
+.catalog .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(30px,4.5vw,72px);padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(80px,9vw,130px)}
 aside{position:sticky;top:104px;align-self:start;max-height:calc(100vh - 124px);overflow:auto;padding-right:4px;scrollbar-width:thin}
 aside .eyebrow{display:block;margin-bottom:14px}
 .rubrics{list-style:none;border-top:1px solid var(--ink)}
@@ -90,7 +92,7 @@ aside .eyebrow{display:block;margin-bottom:14px}
 .addme{margin-top:36px;padding:22px 20px;background:var(--cream);font-size:14px;color:var(--grey);line-height:1.5}
 .addme a{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px}
 
-.results-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:36px}
+.results-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
 .results-head h2{font-weight:300;font-size:clamp(28px,2.8vw,40px);line-height:1.1}
 .results-head span{font-size:13px;color:var(--grey);white-space:nowrap}
 
@@ -98,6 +100,7 @@ aside .eyebrow{display:block;margin-bottom:14px}
 .card{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 .ph{position:relative;overflow:hidden;background:var(--sand);aspect-ratio:4/5}
+@media (min-width:901px){.ph{max-height:240px}}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;filter:saturate(.86) contrast(.95) brightness(1.03) sepia(.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .ph img{transform:scale(1.04)}
 .ph.blank{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--powder),#EDF1F3)}
@@ -201,13 +204,30 @@ footer small{font-size:12px;color:var(--grey)}
   .fill{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:600px){
-  .cards{grid-template-columns:1fr;gap:44px}
+  .intro .wrap{padding-block:26px;gap:18px}
+  .intro h1{margin-block:10px}
+  .intro .lead{font-size:16px;line-height:1.45}
+  .catalog .wrap{padding-top:8px;gap:18px}
+  .results-head{padding-bottom:10px;margin-bottom:18px}
+  .cards{grid-template-columns:1fr;gap:28px}
+  .cards article.card{
+    display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 14px;
+    grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    border-bottom:1px solid var(--line);padding-bottom:20px;
+  }
+  .cards .ph{grid-column:1;grid-row:1/4}
+  .cards .ph .ini{font-size:26px}
+  .cards .ph :is(.badge,small){display:none}
+  .cards .meta{display:contents}
+  .cards .meta :is(.role,h3,.power){grid-column:2}
+  .cards .meta h3{margin-block:4px 6px}
+  .cards .meta :is(.buy,.more){grid-column:1/-1}
+  .cards .meta .more{justify-self:start}
   .field input{font-size:19px}
   .field button{padding:12px 16px;font-size:11px}
   .results-head{flex-direction:column;gap:4px}
 }
 </style>
-<link rel="stylesheet" href="gifts.css?v=1">
 </head>
 <body>
 
@@ -216,8 +236,7 @@ footer small{font-size:12px;color:var(--grey)}
     <div class="left">Экосистема Екатерины Петерсил</div>
     <a class="mark" href="#top" aria-label="WISDOM"><b>WISDOM</b><span>СОЗВЕЗДИЕ</span></a>
     <nav>
-      <a href="#podarki">Подарки</a>
-      <a href="#catalog">Участницы</a>
+      <a href="#catalog">Каталог</a>
       <a href="#own">Для своих</a>
       <a href="#join" class="join">Добавить себя</a>
     </nav>
@@ -234,83 +253,23 @@ footer small{font-size:12px;color:var(--grey)}
   </svg>
   <div class="wrap">
     <div>
-      <div class="eyebrow">Открытый каталог участниц · сезон 2026</div>
-      <h1>Всё, что вам нужно, — <em style="white-space:nowrap">в нашем кругу</em></h1>
-      <p class="lead">Подарки и сертификаты, массаж и уход, музыка и картины, обучение и консультации — у участниц WISDOM можно найти и заказать самое разное. <b>Покупайте у своих.</b></p>
-      <a class="gift-jump" href="#podarki">Подобрать подарок <span aria-hidden="true">↓</span></a>
+      <h1>Участницы <em>WISDOM</em></h1>
+      <p class="lead">Знакомьтесь с участницами, узнавайте об их проектах, товарах и услугах. <b>Покупайте у своих.</b></p>
     </div>
     <form class="search" onsubmit="event.preventDefault();doSearch(document.getElementById('q').value)">
       <label class="eyebrow" for="q">Я ищу</label>
       <div class="field">
-        <input id="q" type="text" placeholder="например, подарок" autocomplete="off">
+        <input id="q" type="text" placeholder="например, обучение" autocomplete="off">
         <button type="submit">Найти</button>
       </div>
       <div class="hints">Часто ищут:
-        <button type="button" data-cat="gifts">подарок</button>
-        <button type="button" data-cat="cert">сертификат</button>
         <button type="button" data-cat="learn">обучение</button>
+        <button type="button" data-cat="consult">консультация</button>
+        <button type="button" data-cat="biz">ИИ</button>
       </div>
     </form>
   </div>
 </div>
-
-<section id="podarki" class="gift-shop" aria-labelledby="gift-title">
-  <div class="wrap">
-    <h2 id="gift-title">Выберите подарок</h2>
-    <p class="gift-intro">Актуальную цену, наличие и срок уточняйте у продавца.</p>
-    <form class="gift-filters" aria-label="Фильтры подарков">
-      <label>Повод
-        <select name="occasion">
-          <option value="">Любой повод</option>
-          <option value="new-year">Новый год</option>
-          <option value="birthday">День рождения</option>
-          <option value="thank-you">В знак благодарности</option>
-        </select>
-      </label>
-      <label>Бюджет
-        <select name="budget">
-          <option value="">Любой</option>
-          <option value="200">До 200 ₽</option>
-          <option value="350">До 350 ₽</option>
-          <option value="1000">До 1 000 ₽</option>
-          <option value="3000">До 3 000 ₽</option>
-        </select>
-      </label>
-      <label>Когда нужен
-        <select name="deadline">
-          <option value="">Любой срок</option>
-          <option value="0">Сегодня</option>
-          <option value="3">В течение 3 дней</option>
-          <option value="7">В течение 7 дней</option>
-          <option value="14">В течение 14 дней</option>
-        </select>
-      </label>
-      <button type="reset" class="gift-reset" disabled>Сбросить фильтры</button>
-      <p class="gift-status" role="status" aria-live="polite"></p>
-    </form>
-    <div class="gift-grid">
-      <div class="gift-empty" hidden>
-        <p></p>
-        <button type="button" class="gift-retry" hidden>Показать варианты без подтверждённого срока</button>
-      </div>
-    </div>
-    <noscript><p>Включите JavaScript, чтобы увидеть подарки и воспользоваться фильтрами.</p></noscript>
-    <p class="gift-participant">Есть что предложить в подарок? <a href="anketa.html">Добавить предложение</a></p>
-  </div>
-</section>
-<template id="gift-card-template">
-  <article class="gift-tile">
-    <div class="gift-photo"></div>
-    <div class="gift-content">
-      <h3></h3>
-      <p class="gift-seller"></p>
-      <p class="gift-description"></p>
-      <p class="gift-price"><strong></strong><span>ориентир</span></p>
-      <p class="gift-eta"></p>
-      <a class="gift-order" target="_blank" rel="noopener noreferrer">Уточнить цену и срок <span aria-hidden="true">↗</span></a>
-    </div>
-  </article>
-</template>
 
 <div id="catalog" class="catalog">
   <div class="wrap">
@@ -386,8 +345,6 @@ footer small{font-size:12px;color:var(--grey)}
 <script>
 var RUBRICS=[
   {id:'all',    name:'Все участницы'},
-  {id:'gifts',  name:'Подарки и товары'},
-  {id:'cert',   name:'Подарочные сертификаты'},
   {id:'beauty', name:'Красота, тело, массаж'},
   {id:'health', name:'Здоровье и состояние'},
   {id:'art',    name:'Искусство и музыка'},
@@ -396,7 +353,9 @@ var RUBRICS=[
   {id:'learn',  name:'Обучение и группы'},
   {id:'consult',name:'Консультации'},
   {id:'biz',    name:'Бизнес, ИИ, digital'},
-  {id:'events', name:'События и праздники'}
+  {id:'events', name:'События и праздники'},
+  {id:'gifts',  name:'Подарки и товары'},
+  {id:'cert',   name:'Подарочные сертификаты'}
 ];
 var WORDS={gifts:'подар товар фаберлик faberlic набор',cert:'сертификат',beauty:'массаж красот уход косметик тело',health:'здоров состоян',art:'музык картин искусств',home:'дом интерьер',travel:'путешеств ретрит',learn:'обучен курс групп мастермайнд практикум',consult:'консультац разбор',biz:'бизнес ии нейросет digital автоматизац',events:'событ праздник'};
 var PEOPLE=[
@@ -406,7 +365,7 @@ var PEOPLE=[
    buy:[['Личная мастермайнд-группа Екатерины · сезон','350 000 ₽']]},
   {name:'Светлана Устратова', role:'Мастерская ИИ-решений', badge:'ИИ и подарки', photo:'img/svetlana.jpg',
    power:'Собирает для предпринимательниц команду «люди + ИИ» и подбирает подарки Faberlic под любой повод.',
-   cats:['gifts','cert','learn','consult','biz'], f:['online','delivery'], giftLink:true,
+   cats:['gifts','cert','learn','consult','biz'], f:['online','delivery'],
    buy:[['Подарочные наборы Faberlic под ваш повод','по запросу'],['Мастермайнд-группа «Люди + ИИ» · 3 месяца','100 000 ₽'],['Практикум «ИИ-сотрудник за день»','подробнее']]},
   {name:'Анна Митягина', role:'Проявленность', ini:'АМ',
    power:'Помогает выйти из тени и быть услышанной.',
@@ -423,7 +382,7 @@ function fits(p){return (state.cat==='all'||p.cats.indexOf(state.cat)>-1)&&(!sta
 function plural(n){var m=n%10,h=n%100;if(m===1&&h!==11)return n+' участница';if(m>=2&&m<=4&&(h<12||h>14))return n+' участницы';return n+' участниц'}
 
 function drawRubrics(){
-  var ul=document.getElementById('rubrics');ul.innerHTML='';
+  var ul=document.getElementById('rubrics');var previousLeft=ul.scrollLeft;ul.innerHTML='';
   RUBRICS.forEach(function(r){
     var n=PEOPLE.filter(function(p){return r.id==='all'||p.cats.indexOf(r.id)>-1}).length;
     var li=document.createElement('li');
@@ -433,13 +392,13 @@ function drawRubrics(){
     b.onclick=function(){state.cat=r.id;render(true)};
     li.appendChild(b);ul.appendChild(li);
   });
+  ul.scrollLeft=previousLeft;
 }
 function card(p,i){
   var ph=p.photo?'<div class="ph"><img src="'+p.photo+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'</div>'
     :'<div class="ph blank'+(p.warm?' warm':'')+'"><span class="ini">'+p.ini+'</span><small>портрет скоро</small>'+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'</div>';
   var buy=p.buy.length?'<ul class="buy">'+p.buy.map(function(b){return '<li><span>'+b[0]+'</span><span>'+b[1]+'</span></li>'}).join('')+'</ul>':'';
-  var giftLink=p.giftLink?'<a class="gift-profile-link" href="#podarki">Смотреть подарки</a>':'';
-  return '<article class="card" style="animation-delay:'+(i*90)+'ms">'+ph+'<div class="meta"><div class="role">'+p.role+'</div><h3>'+p.name+'</h3><p class="power">'+p.power+'</p>'+buy+giftLink+'<a class="more" href="#">Открыть страницу</a></div></article>';
+  return '<article class="card" style="animation-delay:'+(i*90)+'ms">'+ph+'<div class="meta"><div class="role">'+p.role+'</div><h3>'+p.name+'</h3><p class="power">'+p.power+'</p>'+buy+'<a class="more" href="#">Открыть страницу</a></div></article>';
 }
 function render(scroll){
   drawRubrics();
@@ -459,14 +418,11 @@ function render(scroll){
 }
 function doSearch(q){
   q=(q||'').toLowerCase().trim(); if(!q){state.cat='all';render(true);return}
-  if (/^(подар(ок|ки|ка|ков|очные наборы)|наборы|faberlic|фаберлик)$/.test(q)) {openGiftSection('');return}
-  if (/^(новый год|на новый год|новогодние подарки)$/.test(q)) {openGiftSection('new-year');return}
-  if (/^(день рождения|на день рождения|подарок на день рождения)$/.test(q)) {openGiftSection('birthday');return}
   for(var k in WORDS){var ws=WORDS[k].split(' ');for(var i=0;i<ws.length;i++){if(q.indexOf(ws[i])>-1||ws[i].indexOf(q)===0){state.cat=k;render(true);return}}}
   state.cat='all';render(true);
 }
 document.querySelectorAll('#formats .chip').forEach(function(c){c.onclick=function(){state.f=state.f===c.dataset.f?null:c.dataset.f;render(false)}});
-document.querySelectorAll('.hints button').forEach(function(b){b.onclick=function(){if(b.dataset.cat==='gifts'){openGiftSection('');return}state.cat=b.dataset.cat;render(true)}});
+document.querySelectorAll('.hints button').forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;render(true)}});
 
 (function(){
   var g=document.getElementById('dust'),s=11;function r(){s=(s*9301+49297)%233280;return s/233280}
@@ -479,6 +435,5 @@ document.querySelectorAll('.hints button').forEach(function(b){b.onclick=functio
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script src="gifts.js?v=1" defer></script>
 </body>
 </html>
