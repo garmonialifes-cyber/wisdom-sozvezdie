@@ -1,0 +1,133 @@
+.gift-jump {
+  display:inline-flex;
+  align-items:center;
+  gap:16px;
+  min-height:48px;
+  margin-top:22px;
+  padding:10px 18px;
+  background:var(--honey);
+  color:var(--ink);
+  border-radius:3px;
+  font-size:15px;
+  font-weight:500;
+}
+.gift-jump:hover {background:#ECBA55}
+.gift-shop {
+  scroll-margin-top:80px;
+  background:var(--cream);
+  border-bottom:1px solid var(--line);
+  padding-block:clamp(36px,5vw,68px);
+}
+#catalog {scroll-margin-top:80px}
+.gift-shop h2 {
+  margin-bottom:8px;
+  font-size:clamp(34px,4.3vw,58px);
+  font-weight:300;
+  line-height:1.1;
+  letter-spacing:-.02em;
+}
+.gift-intro {max-width:56ch;color:#665c55}
+.gift-filters {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  align-items:end;
+  gap:12px;
+  margin-top:22px;
+  max-width:980px;
+  margin-bottom:12px;
+}
+.gift-filters label {display:grid;gap:5px;min-width:0;font-size:14px;font-weight:500}
+.gift-filters select {
+  width:100%;
+  min-height:46px;
+  border:1px solid #c8b7aa;
+  border-radius:4px;
+  background:var(--milk);
+  color:var(--ink);
+  color-scheme:light;
+  padding:8px 9px;
+  font:400 16px/1.25 var(--sans);
+}
+.gift-filters select:hover {border-color:#8f6a50}
+.gift-shop :is(button,select,a):focus-visible,
+.gift-jump:focus-visible,.gift-profile-link:focus-visible {
+  outline:2px solid #8a501e;
+  outline-offset:3px;
+}
+.gift-reset {min-height:46px;padding-inline:10px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.gift-reset:disabled {cursor:default;color:#766b63;text-decoration:none}
+.gift-status {grid-column:1/-1;color:#665c55;font-size:14px;font-weight:400}
+.gift-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gift-tile {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--milk);
+  border-radius:5px;
+}
+.gift-photo {
+  display:flex;
+  justify-content:center;
+  height:clamp(160px,18vw,230px);
+  gap:2px;
+  background:#f3eae0;
+}
+.gift-photo img {width:auto;min-width:0;height:100%;object-fit:contain}
+.gift-photo img:only-child {max-width:100%}
+.gift-photo img:not(:only-child) {max-width:50%}
+.gift-content {display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px;padding:18px}
+.gift-content h3 {font-size:clamp(22px,2vw,28px);font-weight:400;line-height:1.12}
+.gift-content p {line-height:1.45}
+.gift-seller,.gift-price span,.gift-eta {font-size:14px;color:#665c55}
+.gift-content .gift-price {margin-top:auto;padding-top:4px;font-size:22px;font-weight:500}
+.gift-price span {margin-left:6px;font-weight:400}
+.gift-eta {margin-top:-4px}
+.gift-order,.gift-retry {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:8px 12px;
+  border:1px solid #c8b7aa;
+  border-radius:3px;
+  background:var(--milk);
+  font-size:14px;
+  font-weight:500;
+  line-height:1.25;
+}
+.gift-order:hover,.gift-retry:hover {background:#f2e4d7;border-color:#a18167}
+.gift-order:active,.gift-retry:active,.gift-jump:active {background:#ecd2b9}
+.gift-empty {
+  grid-column:1/-1;
+  padding:20px;
+  background:var(--milk);
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+.gift-empty[hidden],.gift-retry[hidden] {display:none}
+.gift-empty p {max-width:58ch;margin-bottom:12px}
+.gift-participant {margin-top:20px;color:#665c55;font-size:15px}
+.gift-participant a,.gift-profile-link {text-decoration:underline;text-underline-offset:4px;color:var(--ink);font-weight:500}
+.gift-profile-link {display:inline-block;margin-right:14px;font-size:13px}
+.gift-participant a:hover,.gift-profile-link:hover,.gift-reset:not(:disabled):hover {color:#784528}
+@media (max-width:900px) {
+  .gift-shop,#catalog {scroll-margin-top:68px}
+  .gift-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px) {
+  .gift-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gift-filters label:first-child {grid-column:1/-1}
+  .gift-shop {padding-top:28px}
+  .gift-filters {margin-top:16px;row-gap:8px}
+  .gift-filters .gift-reset {grid-column:2;grid-row:3;justify-self:end;padding-inline:0}
+  .gift-status {grid-column:1;grid-row:3;align-self:center;line-height:1.35}
+  .gift-grid {grid-template-columns:minmax(0,1fr)}
+  .gift-photo {height:158px}
+  .gift-order {width:100%}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+}

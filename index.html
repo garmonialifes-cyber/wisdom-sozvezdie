@@ -207,6 +207,7 @@ footer small{font-size:12px;color:var(--grey)}
   .results-head{flex-direction:column;gap:4px}
 }
 </style>
+<link rel="stylesheet" href="gifts.css?v=1">
 </head>
 <body>
 
@@ -215,7 +216,8 @@ footer small{font-size:12px;color:var(--grey)}
     <div class="left">Экосистема Екатерины Петерсил</div>
     <a class="mark" href="#top" aria-label="WISDOM"><b>WISDOM</b><span>СОЗВЕЗДИЕ</span></a>
     <nav>
-      <a href="#catalog">Каталог</a>
+      <a href="#podarki">Подарки</a>
+      <a href="#catalog">Участницы</a>
       <a href="#own">Для своих</a>
       <a href="#join" class="join">Добавить себя</a>
     </nav>
@@ -235,6 +237,7 @@ footer small{font-size:12px;color:var(--grey)}
       <div class="eyebrow">Открытый каталог участниц · сезон 2026</div>
       <h1>Всё, что вам нужно, — <em style="white-space:nowrap">в нашем кругу</em></h1>
       <p class="lead">Подарки и сертификаты, массаж и уход, музыка и картины, обучение и консультации — у участниц WISDOM можно найти и заказать самое разное. <b>Покупайте у своих.</b></p>
+      <a class="gift-jump" href="#podarki">Подобрать подарок <span aria-hidden="true">↓</span></a>
     </div>
     <form class="search" onsubmit="event.preventDefault();doSearch(document.getElementById('q').value)">
       <label class="eyebrow" for="q">Я ищу</label>
@@ -250,6 +253,64 @@ footer small{font-size:12px;color:var(--grey)}
     </form>
   </div>
 </div>
+
+<section id="podarki" class="gift-shop" aria-labelledby="gift-title">
+  <div class="wrap">
+    <h2 id="gift-title">Выберите подарок</h2>
+    <p class="gift-intro">Актуальную цену, наличие и срок уточняйте у продавца.</p>
+    <form class="gift-filters" aria-label="Фильтры подарков">
+      <label>Повод
+        <select name="occasion">
+          <option value="">Любой повод</option>
+          <option value="new-year">Новый год</option>
+          <option value="birthday">День рождения</option>
+          <option value="thank-you">В знак благодарности</option>
+        </select>
+      </label>
+      <label>Бюджет
+        <select name="budget">
+          <option value="">Любой</option>
+          <option value="200">До 200 ₽</option>
+          <option value="350">До 350 ₽</option>
+          <option value="1000">До 1 000 ₽</option>
+          <option value="3000">До 3 000 ₽</option>
+        </select>
+      </label>
+      <label>Когда нужен
+        <select name="deadline">
+          <option value="">Любой срок</option>
+          <option value="0">Сегодня</option>
+          <option value="3">В течение 3 дней</option>
+          <option value="7">В течение 7 дней</option>
+          <option value="14">В течение 14 дней</option>
+        </select>
+      </label>
+      <button type="reset" class="gift-reset" disabled>Сбросить фильтры</button>
+      <p class="gift-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="gift-grid">
+      <div class="gift-empty" hidden>
+        <p></p>
+        <button type="button" class="gift-retry" hidden>Показать варианты без подтверждённого срока</button>
+      </div>
+    </div>
+    <noscript><p>Включите JavaScript, чтобы увидеть подарки и воспользоваться фильтрами.</p></noscript>
+    <p class="gift-participant">Есть что предложить в подарок? <a href="anketa.html">Добавить предложение</a></p>
+  </div>
+</section>
+<template id="gift-card-template">
+  <article class="gift-tile">
+    <div class="gift-photo"></div>
+    <div class="gift-content">
+      <h3></h3>
+      <p class="gift-seller"></p>
+      <p class="gift-description"></p>
+      <p class="gift-price"><strong></strong><span>ориентир</span></p>
+      <p class="gift-eta"></p>
+      <a class="gift-order" target="_blank" rel="noopener noreferrer">Уточнить цену и срок <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+</template>
 
 <div id="catalog" class="catalog">
   <div class="wrap">
@@ -345,7 +406,7 @@ var PEOPLE=[
    buy:[['Личная мастермайнд-группа Екатерины · сезон','350 000 ₽']]},
   {name:'Светлана Устратова', role:'Мастерская ИИ-решений', badge:'ИИ и подарки', photo:'img/svetlana.jpg',
    power:'Собирает для предпринимательниц команду «люди + ИИ» и подбирает подарки Faberlic под любой повод.',
-   cats:['gifts','cert','learn','consult','biz'], f:['online','delivery'],
+   cats:['gifts','cert','learn','consult','biz'], f:['online','delivery'], giftLink:true,
    buy:[['Подарочные наборы Faberlic под ваш повод','по запросу'],['Мастермайнд-группа «Люди + ИИ» · 3 месяца','100 000 ₽'],['Практикум «ИИ-сотрудник за день»','подробнее']]},
   {name:'Анна Митягина', role:'Проявленность', ini:'АМ',
    power:'Помогает выйти из тени и быть услышанной.',
@@ -377,7 +438,8 @@ function card(p,i){
   var ph=p.photo?'<div class="ph"><img src="'+p.photo+'" alt="'+p.name+'">'+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'</div>'
     :'<div class="ph blank'+(p.warm?' warm':'')+'"><span class="ini">'+p.ini+'</span><small>портрет скоро</small>'+(p.badge?'<span class="badge">'+p.badge+'</span>':'')+'</div>';
   var buy=p.buy.length?'<ul class="buy">'+p.buy.map(function(b){return '<li><span>'+b[0]+'</span><span>'+b[1]+'</span></li>'}).join('')+'</ul>':'';
-  return '<article class="card" style="animation-delay:'+(i*90)+'ms">'+ph+'<div class="meta"><div class="role">'+p.role+'</div><h3>'+p.name+'</h3><p class="power">'+p.power+'</p>'+buy+'<a class="more" href="#">Открыть страницу</a></div></article>';
+  var giftLink=p.giftLink?'<a class="gift-profile-link" href="#podarki">Смотреть подарки</a>':'';
+  return '<article class="card" style="animation-delay:'+(i*90)+'ms">'+ph+'<div class="meta"><div class="role">'+p.role+'</div><h3>'+p.name+'</h3><p class="power">'+p.power+'</p>'+buy+giftLink+'<a class="more" href="#">Открыть страницу</a></div></article>';
 }
 function render(scroll){
   drawRubrics();
@@ -397,11 +459,14 @@ function render(scroll){
 }
 function doSearch(q){
   q=(q||'').toLowerCase().trim(); if(!q){state.cat='all';render(true);return}
+  if (/^(подар(ок|ки|ка|ков|очные наборы)|наборы|faberlic|фаберлик)$/.test(q)) {openGiftSection('');return}
+  if (/^(новый год|на новый год|новогодние подарки)$/.test(q)) {openGiftSection('new-year');return}
+  if (/^(день рождения|на день рождения|подарок на день рождения)$/.test(q)) {openGiftSection('birthday');return}
   for(var k in WORDS){var ws=WORDS[k].split(' ');for(var i=0;i<ws.length;i++){if(q.indexOf(ws[i])>-1||ws[i].indexOf(q)===0){state.cat=k;render(true);return}}}
   state.cat='all';render(true);
 }
 document.querySelectorAll('#formats .chip').forEach(function(c){c.onclick=function(){state.f=state.f===c.dataset.f?null:c.dataset.f;render(false)}});
-document.querySelectorAll('.hints button').forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;render(true)}});
+document.querySelectorAll('.hints button').forEach(function(b){b.onclick=function(){if(b.dataset.cat==='gifts'){openGiftSection('');return}state.cat=b.dataset.cat;render(true)}});
 
 (function(){
   var g=document.getElementById('dust'),s=11;function r(){s=(s*9301+49297)%233280;return s/233280}
@@ -414,5 +479,6 @@ document.querySelectorAll('.hints button').forEach(function(b){b.onclick=functio
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
+<script src="gifts.js?v=1" defer></script>
 </body>
 </html>
