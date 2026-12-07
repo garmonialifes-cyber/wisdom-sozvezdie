@@ -311,6 +311,13 @@ textarea{min-height:110px;resize:vertical}
   .person .ph,.person img{width:96px;height:120px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.win{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(24px,5vw,72px);align-items:start}
+.win .three{grid-column:2;grid-row:1/3;list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.win .three li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.win .three li:last-child{border:0;padding-bottom:0}
+.win .three i{width:44px;height:44px;border-radius:50%;border:1px solid var(--champ);display:grid;place-items:center;font:500 18px var(--sans);font-style:normal;color:var(--acc)}
+.win .winend{grid-column:1;margin:0;font:italic 500 21px/1.4 var(--serif)}
+@media (max-width:900px){.win{grid-template-columns:1fr}.win .three,.win .winend{grid-column:1;grid-row:auto}}
 </style>
 </head>
 <body>
@@ -345,6 +352,7 @@ textarea{min-height:110px;resize:vertical}
       <div class="frows">
         <div class="frow" id="fWho"><span>Кому</span></div>
         <div class="frow" id="fBudget"><span>Бюджет</span></div>
+        <div class="frow" id="fFormat"><span>Формат</span></div>
         <div class="frow" id="fQuick"><span>Успеть</span></div>
       </div>
       <div class="rhead"><h2 id="rTitle">Все подарки</h2><span id="rCount"></span></div>
@@ -362,13 +370,25 @@ textarea{min-height:110px;resize:vertical}
     </div>
   </div></div>
 
-  <div class="band" id="authors"><div class="wrap">
+  <div class="band" id="win"><div class="wrap win">
+    <div><h2>Тройной выигрыш</h2>
+    <p class="sub2" style="margin-bottom:0">Мы верим в силу своего сообщества и в то, что вместе можем гораздо больше.</p>
+    <p style="max-width:34em;color:var(--grey)">Поэтому мы создали эту площадку: место, где можно находить подарки, покупать у своих и поддерживать любимое дело друг друга. Здесь выигрывают все.</p></div>
+    <ol class="three">
+      <li><i>1</i><span>Вы выбираете действительно проверенные, качественные товары и услуги от участниц нашей экосистемы.</span></li>
+      <li><i>2</i><span>Человек, которому вы дарите подарок, получает не просто вещь или услугу, а возможность открыть для себя что-то новое и ценное.</span></li>
+      <li><i>3</i><span>А участница, чей продукт вы выбираете, получает вашу поддержку. Вы помогаете развиваться её бизнесу, её любимому делу.</span></li>
+    </ol>
+    <p class="winend">В этом и есть наш принцип тройного выигрыша: мы создаём коллаборации, от которых выигрывают все. Покупая у своих, мы не просто совершаем покупки. Мы создаём возможности друг для друга.</p>
+  </div></div>
+
+  <div class="band sand" id="authors"><div class="wrap">
     <h2>Авторы подарков</h2>
     <p class="sub2">За каждым подарком стоит живой человек из сообщества WISDOM. Познакомьтесь и посмотрите всё, что автор дарит.</p>
     <div class="people" id="people"></div>
   </div></div>
 
-  <div class="band sand" id="join"><div class="wrap join">
+  <div class="band" id="join"><div class="wrap join">
     <div><h2 style="margin-bottom:10px">Разместите свои подарки</h2><p style="margin:0 0 18px;color:var(--grey)">Анкета на 10 минут. Карточку соберём сами, заказы будут приходить вам в Telegram.</p><a class="btn" href="#home">Заполнить анкету</a></div>
     <div class="opt"><b>Бесплатно</b><span>участницам WISDOM</span></div>
     <div class="opt"><b>$100 за 3 месяца</b><span>партнёрам Созвездия</span></div>
@@ -392,7 +412,7 @@ textarea{min-height:110px;resize:vertical}
 /* ---------- данные ---------- */
 const A={
   sveta:{name:'Светлана Устратова',first:'Светлана',g:'Светланы',d:'Светлане',role:'Мастерская ИИ-решений',line:'Собирает для предпринимательниц команду «люди + ИИ» и подбирает подарки FABERLIC под любой повод.',img:'img/sveta.jpg',more:[['Практикум «ИИ-сотрудник за день»','подробнее']]},
-  katya:{name:'Екатерина Петерсил',first:'Екатерина',g:'Екатерины',d:'Екатерине',role:'Основательница WISDOM',line:'Ведёт мастермайнд-сообщество WISDOM для женщин в бизнесе.',img:'img/katya.jpg',more:[]},
+  katya:{name:'Екатерина Петерсил',first:'Екатерина',g:'Екатерины',d:'Екатерине',role:'Основательница WISDOM',line:'Соединяет равновеликих женщин.',img:'img/katya.jpg',more:[]},
   anna:{name:'Анна Корнеева',first:'Анна',g:'Анны',d:'Анне',role:'Проявленность',line:'Помогает выйти из тени и быть услышанной.',img:'img/anna.jpg',cls:'anna',more:[['Мастермайнд-группа «Проявленность»','подробнее']]},
   maria:{name:'Мария Вершинина',first:'Мария',g:'Марии',d:'Марии',role:'Массаж и уход за лицом',ini:'МВ',sample:1},
   olga:{name:'Ольга Даль',first:'Ольга',g:'Ольги',d:'Ольге',role:'Живопись маслом',ini:'ОД',sample:1},
@@ -405,25 +425,27 @@ const A={
 };
 /* cat: beauty | health | art | home | exp | learn | biz */
 const G=[
- {id:'gpt',type:'Сертификат',title:'База по искусственному интеллекту: 4 урока от Светланы Устратовой',value:'Четыре урока Светланы Устратовой: с чего начать работу с искусственным интеллектом и как поручать ему рутину.',inc:['4 урока от Светланы Устратовой на GetCourse','Можно подарить другому человеку'],who:['коллеге','подруге','мужчине','себе'],price:0,old:2700,fmt:'Онлайн',e:1,cat:'biz',a:'sveta',tone:'powder',kw:'gpt чат нейросеть ии обучение урок'},
+ {id:'gpt',fm:['online'],type:'Сертификат',title:'База по искусственному интеллекту: 4 урока от Светланы Устратовой',value:'Четыре урока Светланы Устратовой: с чего начать работу с искусственным интеллектом и как поручать ему рутину.',inc:['4 урока от Светланы Устратовой на GetCourse','Можно подарить другому человеку'],who:['коллеге','подруге','мужчине','себе'],price:0,old:2700,fmt:'Онлайн',e:1,cat:'biz',a:'sveta',tone:'powder',kw:'gpt чат нейросеть ии обучение урок'},
  {id:'faberlic',type:'Товар',title:'Подарочный набор FABERLIC (для красоты, здоровья, дома, под любой повод и бюджет)',value:'Светлана соберёт набор под человека и бюджет и отправит в любую точку России.',inc:['Подбор под получателя, повод и бюджет','Подарочная упаковка','Доставка в любую точку России'],who:['маме','подруге','коллеге','мужчине','себе'],price:1500,from:1,fmt:'Доставка в любую точку России',ship:'Доставка по всей России',cat:'beauty',a:'sveta',tone:'sand',kw:'фаберлик faberlic набор косметика уход парфюм'},
- {id:'face',type:'Впечатление',title:'Сияние к Новому году: массаж лица 60 минут',value:'Час тишины только для себя и отдохнувшее лицо перед праздниками.',inc:['Массаж лица 60 минут','Уходовая маска','Травяной чай после процедуры'],who:['маме','подруге','себе'],price:5000,old:6000,fmt:'Вживую · Москва, Хамовники',e:1,valid:6,cat:'beauty',a:'maria',tone:'sand',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'массаж лицо красота уход косметолог'},
+ {id:'face',fm:['live'],type:'Впечатление',title:'Сияние к Новому году: массаж лица 60 минут',value:'Час тишины только для себя и отдохнувшее лицо перед праздниками.',inc:['Массаж лица 60 минут','Уходовая маска','Травяной чай после процедуры'],who:['маме','подруге','себе'],price:5000,old:6000,fmt:'Вживую · Москва, Хамовники',e:1,valid:6,cat:'beauty',a:'maria',tone:'sand',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'массаж лицо красота уход косметолог'},
  {id:'art',type:'Товар',title:'Картина-оберег для нового дома',value:'Небольшая картина маслом, которая будет напоминать о вас каждый день.',inc:['Холст 30×40, масло','Подарочная упаковка','Открытка от автора'],who:['маме','подруге','коллеге','мужчине'],price:12000,fmt:'Доставка по России',dl:'24.12',cat:'art',a:'olga',tone:'night',mo:'frame',sample:1,pay:'СБП',ret:'Возврат до отправки',kw:'картина живопись искусство интерьер холст'},
- {id:'music',type:'Товар',title:'Песня для вас: музыка, написанная под ваш повод',value:'Короткая композиция о человеке и его истории. Файл придёт на почту.',inc:['Композиция 2–3 минуты','Файл в хорошем качестве','Текст открытки к песне'],who:['маме','подруге','мужчине','коллеге'],price:7000,fmt:'Онлайн, файл на почту',e:1,cat:'art',a:'alina',tone:'champ',mo:'music',sample:1,pay:'СБП или карта',ret:'Возврат до начала работы',kw:'музыка песня композитор мелодия звук'},
- {id:'style',type:'Впечатление',title:'Разбор гардероба онлайн: 10 образов из того, что уже есть',value:'Человек увидит свой шкаф по-новому и перестанет мучиться вопросом, что надеть.',inc:['Созвон 90 минут','10 готовых образов','Список покупок на сезон'],who:['подруге','маме','коллеге','себе'],price:7000,old:9000,fmt:'Онлайн',e:1,valid:6,cat:'beauty',a:'elena',tone:'champ',sample:1,pay:'Карта по ссылке',ret:'Полный возврат до использования',kw:'стиль гардероб одежда образ консультация'},
- {id:'consult',type:'Впечатление',title:'Разбор вашего дела: 90 минут и план на квартал',value:'Ясная картина, что делать в бизнесе в первую очередь.',inc:['Созвон 90 минут','Письменный план действий','Ответы на вопросы после встречи'],who:['коллеге','подруге','мужчине','себе'],price:8000,fmt:'Онлайн',e:1,valid:6,cat:'biz',a:'marina',tone:'powder',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'бизнес консультация разбор стратегия предприниматель'},
- {id:'retreat',type:'Впечатление',title:'День тишины за городом',value:'Один день без телефона: практики, прогулка по лесу, баня и ужин у камина.',inc:['Программа с 10:00 до 20:00','Баня и травяной чай','Ужин у камина'],who:['себе','подруге','маме'],price:15000,fmt:'Вживую · Подмосковье',e:1,valid:6,start:'Запись с 11 января',cat:'exp',a:'darya',tone:'night',sample:1,pay:'СБП',ret:'Перенос даты один раз',kw:'ретрит путешествие практика баня отдых'},
- {id:'ceramics',type:'Сертификат на сумму',title:'Вечер за гончарным кругом',value:'Мастер-класс и чашка, сделанная своими руками.',inc:['Номиналы 3 000, 5 000, 10 000 ₽','Глина, глазурь и обжиг включены'],who:['подруге','коллеге','мужчине','себе'],price:3000,from:1,fmt:'Вживую · Москва',e:1,valid:12,cat:'exp',a:'irina',tone:'powder',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'керамика гончарный мастер-класс творчество'},
+ {id:'music',fm:['online'],type:'Товар',title:'Песня для вас: музыка, написанная под ваш повод',value:'Короткая композиция о человеке и его истории. Файл придёт на почту.',inc:['Композиция 2–3 минуты','Файл в хорошем качестве','Текст открытки к песне'],who:['маме','подруге','мужчине','коллеге'],price:7000,fmt:'Онлайн, файл на почту',e:1,cat:'art',a:'alina',tone:'champ',mo:'music',sample:1,pay:'СБП или карта',ret:'Возврат до начала работы',kw:'музыка песня композитор мелодия звук'},
+ {id:'style',fm:['online'],type:'Впечатление',title:'Разбор гардероба онлайн: 10 образов из того, что уже есть',value:'Человек увидит свой шкаф по-новому и перестанет мучиться вопросом, что надеть.',inc:['Созвон 90 минут','10 готовых образов','Список покупок на сезон'],who:['подруге','маме','коллеге','себе'],price:7000,old:9000,fmt:'Онлайн',e:1,valid:6,cat:'beauty',a:'elena',tone:'champ',sample:1,pay:'Карта по ссылке',ret:'Полный возврат до использования',kw:'стиль гардероб одежда образ консультация'},
+ {id:'consult',fm:['online'],type:'Впечатление',title:'Разбор вашего дела: 90 минут и план на квартал',value:'Ясная картина, что делать в бизнесе в первую очередь.',inc:['Созвон 90 минут','Письменный план действий','Ответы на вопросы после встречи'],who:['коллеге','подруге','мужчине','себе'],price:8000,fmt:'Онлайн',e:1,valid:6,cat:'biz',a:'marina',tone:'powder',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'бизнес консультация разбор стратегия предприниматель'},
+ {id:'retreat',fm:['live'],type:'Впечатление',title:'День тишины за городом',value:'Один день без телефона: практики, прогулка по лесу, баня и ужин у камина.',inc:['Программа с 10:00 до 20:00','Баня и травяной чай','Ужин у камина'],who:['себе','подруге','маме'],price:15000,fmt:'Вживую · Подмосковье',e:1,valid:6,start:'Запись с 11 января',cat:'exp',a:'darya',tone:'night',sample:1,pay:'СБП',ret:'Перенос даты один раз',kw:'ретрит путешествие практика баня отдых'},
+ {id:'ceramics',fm:['live'],type:'Сертификат на сумму',title:'Вечер за гончарным кругом',value:'Мастер-класс и чашка, сделанная своими руками.',inc:['Номиналы 3 000, 5 000, 10 000 ₽','Глина, глазурь и обжиг включены'],who:['подруге','коллеге','мужчине','себе'],price:3000,from:1,fmt:'Вживую · Москва',e:1,valid:12,cat:'exp',a:'irina',tone:'powder',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'керамика гончарный мастер-класс творчество'},
  {id:'candles',type:'Товар',title:'Набор свечей «Зимний сад»',value:'Три соевые свечи с запахом хвои, мандарина и какао.',inc:['3 свечи по 150 мл','Деревянные фитили','Подарочная коробка'],who:['коллеге','подруге','маме'],price:2800,fmt:'Доставка по России',dl:'24.12',left:3,cat:'home',a:'ksenia',tone:'champ',sample:1,pay:'СБП',ret:'Возврат до отправки',kw:'свечи дом уют аромат'},
- {id:'mm',feed:0,type:'Сертификат',title:'Личная мастермайнд-группа Екатерины на сезон',value:'Сезон в закрытой группе с основательницей сообщества.',inc:['Сезон в личной группе Екатерины'],who:['подруге','себе'],price:350000,fmt:'Онлайн и вживую',cat:'learn',a:'katya',tone:'night',pay:'по договорённости с автором',ret:'Условия уточняет автор',kw:'мастермайнд группа обучение wisdom'}
+ {id:'mm',fm:['online','live'],feed:0,type:'Сертификат',title:'Личная мастермайнд-группа Екатерины на сезон',value:'Сезон в закрытой группе с основательницей сообщества.',inc:['Сезон в личной группе Екатерины'],who:['подруге','себе'],price:350000,fmt:'Онлайн и вживую',cat:'learn',a:'katya',tone:'night',pay:'по договорённости с автором',ret:'Условия уточняет автор',kw:'мастермайнд группа обучение wisdom'},
+ {id:'dusha',fm:['online'],type:'Эфир',title:'Эфир «Душевное утро»',value:'Подарите себе или кому-то проявленность на взрослую платежеспособную аудиторию.',inc:['Эфир «Душевное утро»'],who:['себе','подруге','коллеге'],price:90000,fmt:'Онлайн',cat:'learn',a:'katya',tone:'champ',pay:'по договорённости с автором',ret:'Условия уточняет автор',kw:'эфир душевное утро проявленность аудитория продвижение'}
 ];
 const WHO=['всем','маме','подруге','коллеге','мужчине','себе'];
 const BUD=[['any','Любой'],['3000','до 3 000 ₽'],['5000','до 5 000 ₽'],['10000','до 10 000 ₽'],['more','дороже']];
+const FMT=[['online','Онлайн'],['live','Вживую']];
 const QUICK=[['e31','Подарить в последний день'],['d24','Доставка к празднику']];
 const KINDS=[['Товар','Вещь'],['Впечатление','Впечатление'],['Сертификат','Сертификат']];
 const CATS=[['all','Все подарки'],['beauty','Красота и забота'],['health','Здоровье и состояние'],['art','Искусство и музыка'],['home','Дом и уют'],['exp','Впечатления и ретриты'],['learn','Обучение и группы'],['biz','Бизнес и ИИ']];
 const TONE={sand:['#F2EBE4','#E6D8CA','#B9946F'],powder:['#E5EEF3','#D2E1EA','#8EA6B5'],champ:['#EAD9C8','#CFAF95','#8E6B4C'],night:['#3A2920','#2B2530','#F3CC78']};
-const st={who:'всем',bud:'any',q:null,cat:'all',kind:null,s:''};
+const st={who:'всем',bud:'any',fm:null,q:null,cat:'all',kind:null,s:''};
 let order=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -479,6 +501,7 @@ function fitsBase(g,skip){
   if(st.who!=='всем'&&!g.who.includes(st.who))return false;
   if(st.bud==='more'&&g.price<=10000)return false;
   if(st.bud!=='any'&&st.bud!=='more'&&g.price>+st.bud)return false;
+  if(st.fm&&!(g.fm||[]).includes(st.fm))return false;
   if(st.q==='e31'&&!g.e)return false;
   if(st.q==='d24'&&!g.dl)return false;
   if(skip!=='kind'&&st.kind&&g.type.indexOf(st.kind)!==0)return false;
@@ -496,6 +519,7 @@ function chips(el,list,key){
 function renderHome(){
   chips($('#fWho'),WHO.map(w=>[w,w[0].toUpperCase()+w.slice(1)]),'who');
   chips($('#fBudget'),BUD,'bud');
+  chips($('#fFormat'),FMT,'fm');
   chips($('#fQuick'),QUICK,'q');
   $('#rubs').innerHTML=CATS.map(([id,l])=>{
     const n=G.filter(g=>fitsBase(g)&&(id==='all'||g.cat===id)).length;
@@ -684,10 +708,11 @@ document.addEventListener('click',e=>{
     const k=t.dataset.k,v=t.dataset.v;
     if(k==='who'||k==='cat')st[k]=v;
     else if(k==='bud')st.bud=st.bud===v?'any':v;
+    else if(k==='fm')st.fm=st.fm===v?null:v;
     else st[k]=st[k]===v?null:v;
     renderHome();
   }
-  if(t.hasAttribute('data-reset')){Object.assign(st,{who:'всем',bud:'any',q:null,cat:'all',kind:null,s:''});$('#sq').value='';renderHome()}
+  if(t.hasAttribute('data-reset')){Object.assign(st,{who:'всем',bud:'any',fm:null,q:null,cat:'all',kind:null,s:''});$('#sq').value='';renderHome()}
   if(t.dataset.go){e.preventDefault();if(location.hash&&location.hash!=='#home'){route.keep=true;location.hash='home'}setTimeout(()=>document.getElementById(t.dataset.go).scrollIntoView({behavior:'smooth'}),30)}
   if(t.hasAttribute('data-quiz')){qi=0;quiz()}
   if(t.dataset.qa){st[Q[qi][2]]=t.dataset.qa;if(++qi<3)quiz();else quizDone()}
