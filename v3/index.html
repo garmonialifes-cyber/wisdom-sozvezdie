@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WISDOM · Созвездие. Подарки, за которыми стоят люди</title>
+<meta name="description" content="Подарки от женщин сообщества WISDOM: впечатления, вещи, сертификаты. Выберите за минуту и подарите именной открыткой.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Объединённая версия: быстрый выбор подарка (путь Анны) + рубрикатор слева, поиск и живые люди за подарком (идея Светланы).
+   Палитра и шрифты брендбука WISDOM: молочный, песок, пудра, шампань; шоколадная ночь только для конверта; золото только на кнопках. */
+:root{color-scheme:light;--bg:#FFFDFB;--sand:#F2EBE4;--powder:#E5EEF3;--champ:#CFAF95;--acc:#8E6B4C;--gold:#F3CC78;--gold2:#EDBE5E;--ink:#3F3F3F;--grey:#77706A;--line:#E9E0D7;--choc:#3A2920;--night:#2B2530;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 var(--sans);font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+[hidden]{display:none!important}
+.proto{background:var(--sand);font-size:13px;color:var(--grey);padding:8px 0}
+.proto .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.proto a{text-decoration:none;border-bottom:1px solid var(--champ);color:var(--ink)}
+.proto a.on{color:var(--acc);border-color:var(--acc)}
+header{position:sticky;top:0;z-index:40;background:rgba(255,253,251,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{text-decoration:none;line-height:1}
+.logo b{display:block;font-weight:400;font-size:20px;letter-spacing:.5em}
+.logo span{display:block;margin-top:6px;font-size:10px;letter-spacing:.42em;color:var(--acc)}
+nav{display:flex;align-items:center;gap:26px;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border:0;border-radius:3px;background:var(--gold);font-weight:400;font-size:16px;text-decoration:none;transition:background .3s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:44px;padding:10px 18px;font-size:15px}
+/* hero, компактный: подарки должны быть видны сразу */
+.hero{border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3.4fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(18px,2.4vw,30px)}
+.hero h1{font-size:clamp(36px,3.9vw,52px)}
+.lead{font-size:17px;color:var(--grey);max-width:38em;margin:10px 0 18px}
+.count{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin-top:14px;color:var(--grey)}
+.count b{font-weight:500;color:var(--ink)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+/* конверт */
+.env{position:relative;aspect-ratio:1.45;border-radius:4px;overflow:hidden;perspective:900px;color:#F6E9D2;background:linear-gradient(160deg,var(--choc),var(--night))}
+.env.snow{background:linear-gradient(160deg,#F3F7FA,var(--powder));color:var(--ink)}
+.env.gold{background:linear-gradient(160deg,#F6D68C,var(--champ));color:var(--choc)}
+.env svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;clip-path:polygon(0 0,100% 0,50% 100%);background:rgba(255,255,255,.07);transform-origin:top;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.env.snow .flap{background:rgba(207,175,149,.16)}
+.env.gold .flap{background:rgba(255,255,255,.22)}
+.env .seal{position:absolute;left:50%;top:62%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--gold);color:var(--choc);display:grid;place-items:center;font:600 20px var(--serif);transition:opacity .4s}
+.env .to{position:absolute;left:8%;right:8%;bottom:9%;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.env .to span{font-size:14px;opacity:.8}
+.env .to b{font:italic 500 clamp(26px,3.2vw,38px)/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .env{transform:rotate(-2.5deg);box-shadow:0 30px 50px -30px rgba(58,41,32,.55)}
+.peek{position:relative}
+.peek::before{content:"";position:absolute;inset:6% 4% auto 10%;height:80%;background:var(--sand);transform:rotate(4deg);border-radius:4px}
+/* каталог: рубрикатор слева, подарки справа */
+.catalog{display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(24px,3.4vw,56px);padding-block:32px 64px;align-items:start}
+.side{position:sticky;top:92px}
+.side h3{font:400 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin:26px 0 8px}
+.srch{display:block}
+.srch span{display:block;font:400 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:8px}
+.srch input{width:100%;min-height:46px;padding:10px 13px;border:1px solid #BDB0A3;border-radius:3px;background:#fff;font-size:16px}
+.rub{list-style:none;margin:0;padding:0}
+.rub button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;font-size:16px;transition:color .25s}
+.rub button:hover{color:var(--acc)}
+.rub button.on{color:var(--acc);font-weight:400}
+.rub button.on span:first-child{border-bottom:1px solid var(--acc)}
+.rub .n{color:var(--grey);font-size:14px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.frows{display:grid;gap:8px;margin-bottom:6px}
+.frow{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.frow>span{flex:none;width:72px;font-size:14px;color:var(--grey)}
+.chip{flex:none;min-height:40px;padding:8px 15px;border:1px solid var(--line);border-radius:2px;background:transparent;font-size:15px;white-space:nowrap;transition:background .25s,border-color .25s}
+.chip:hover{border-color:var(--champ)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.q.on{background:var(--powder);border-color:var(--powder);color:var(--ink)}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0 18px}
+.rhead h2{font-size:clamp(28px,2.8vw,38px)}
+.rhead span{color:var(--grey);font-size:15px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:38px 24px}
+.card{text-decoration:none;display:flex;flex-direction:column}
+.cv{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden}
+.cv svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cv svg{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;background:var(--bg);font-size:13px;padding:5px 10px;border-radius:2px}
+.badge.hot{background:var(--gold)}
+.ava{position:absolute;left:12px;bottom:12px;width:46px;height:46px;border-radius:50%;border:2px solid var(--bg);background:var(--sand);overflow:hidden;display:grid;place-items:center;font:500 15px var(--sans);color:var(--acc)}
+.ava img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ava.anna img{object-position:50% 30%;transform:scale(2.2);transform-origin:50% 28%}
+.card .type{margin-top:14px;font-size:13px;color:var(--acc)}
+.card h3{font-size:22px;margin:4px 0 6px}
+.card p{margin:0;color:var(--grey);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{margin-top:10px;font-size:18px;font-weight:400;white-space:nowrap}
+.price s{color:var(--grey);font-weight:300;font-size:15px;margin-right:6px}
+.price small{color:var(--grey);font-size:14px;font-weight:300;margin-left:8px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 0;color:var(--grey)}
+.empty b{display:block;font:600 30px var(--serif);color:var(--ink);margin-bottom:8px}
+/* полосы */
+.band{padding-block:clamp(48px,6vw,80px)}
+.sand{background:var(--sand)}
+.band h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:10px}
+.band .sub2{color:var(--grey);margin:0 0 28px;max-width:40em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.step i{width:44px;height:44px;border-radius:50%;border:1px solid var(--champ);display:grid;place-items:center;font:500 18px var(--sans);font-style:normal;color:var(--acc)}
+.step b{display:block;font-weight:500;margin-bottom:4px}
+.step span{color:var(--grey);font-size:15px}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.person{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;text-decoration:none}
+.person .ph{width:110px;height:138px;border-radius:3px;overflow:hidden;background:var(--sand);display:grid;place-items:center;font:600 34px var(--serif);color:var(--acc)}
+.person img{width:110px;height:138px;object-fit:cover;object-position:50% 15%}
+.person img.anna{object-position:50% 25%}
+.person small{display:block;color:var(--acc);font-size:13px}
+.person b{display:block;font:600 24px/1.1 var(--serif);margin:2px 0 6px}
+.person p{margin:0;font-size:15px;color:var(--grey)}
+.person em{display:inline-block;margin-top:8px;font-style:normal;font-size:14px;border-bottom:1px solid var(--champ)}
+.person:hover em{border-color:var(--acc);color:var(--acc)}
+.join{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+.join .opt{border-top:1px solid var(--ink);padding-top:16px}
+.join .opt b{display:block;font:600 30px var(--serif)}
+.join .opt span{color:var(--grey);font-size:15px}
+footer{border-top:1px solid var(--line);padding:30px 0 90px;font-size:14px;color:var(--grey)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+/* страница подарка */
+.crumb{padding:20px 0 0;font-size:15px}
+.crumb a{text-decoration:none;color:var(--grey)}
+.gp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);padding-block:20px 56px;align-items:start}
+.gp .cv{position:sticky;top:90px}
+.gp h1{font-size:clamp(34px,4vw,50px);margin:6px 0 12px}
+.value{font:italic 500 22px/1.35 var(--serif);margin:0 0 20px}
+.gp .price{font-size:28px;margin:0 0 18px}
+.gp .price s{font-size:20px}
+.buy{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.blk{border-top:1px solid var(--line);padding:18px 0}
+.blk h3{font:500 16px var(--sans);margin-bottom:10px}
+.blk ul{margin:0;padding-left:20px}
+.blk li{margin:3px 0}
+.terms{display:grid;grid-template-columns:max-content 1fr;gap:8px 22px;margin:0}
+.terms dt{color:var(--grey)}
+.terms dd{margin:0}
+.author{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;text-decoration:none}
+.author .ava{position:static;width:64px;height:64px}
+.author b{display:block;font-weight:500}
+.author span{color:var(--grey);font-size:15px}
+a.author:hover b{color:var(--acc)}
+.wants{background:var(--sand);border-radius:3px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+.wants b{display:block;font:600 24px/1.1 var(--serif);margin-bottom:6px}
+.wants span{color:var(--grey);font-size:15px}
+.stick{display:none}
+/* страница автора */
+.pp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,72px);padding-block:20px 40px;align-items:start}
+.pp .pic{aspect-ratio:4/5;border-radius:3px;overflow:hidden;background:var(--sand);position:relative}
+.pp .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.pp .pic img.anna{object-position:50% 25%}
+.pp .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pp .pic b{position:absolute;inset:0;display:grid;place-items:center;font:600 72px var(--serif);color:var(--acc)}
+.pp .role{color:var(--acc);font-size:14px}
+.pp h1{font-size:clamp(36px,4.4vw,58px);margin:6px 0 12px}
+.pp .gridwrap{margin-top:30px}
+.pp h2{font-size:30px;margin-bottom:18px}
+.more{margin-top:34px;border-top:1px solid var(--line)}
+.more div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.more span{color:var(--grey);white-space:nowrap}
+.sampleNote{margin-top:14px;font-size:14px;color:var(--grey)}
+/* оформление заказа */
+.op{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding-block:24px 64px;align-items:start}
+.op h1{font-size:clamp(32px,3.6vw,44px);margin-bottom:6px}
+.op .sub{color:var(--grey);margin:0 0 22px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:3px;margin-bottom:20px}
+.tabs button{min-height:44px;padding:8px 20px;border:0;background:transparent}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.f{display:grid;gap:6px;margin-bottom:16px}
+.f label{font-weight:400}
+.f small{color:var(--grey);font-size:14px}
+input[type=text],input[type=date],textarea,select{width:100%;min-height:48px;padding:11px 13px;border:1px solid #BDB0A3;border-radius:3px;background:#fff;font-size:16px}
+textarea{min-height:110px;resize:vertical}
+.tpl{display:flex;flex-wrap:wrap;gap:6px}
+.tpl button{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:2px;background:transparent;font-size:14px}
+.tpl button:hover{border-color:var(--champ)}
+.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--acc)}
+.themes{display:flex;flex-wrap:wrap;gap:10px}
+.themes label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.themes input{position:absolute;opacity:0}
+.themes i{width:30px;height:30px;border-radius:2px}
+.themes label:has(input:checked){border-color:var(--ink)}
+.themes label:has(input:focus-visible){outline:2px solid var(--acc)}
+.prev{position:sticky;top:90px}
+.prev .lbl{font-size:14px;color:var(--grey);margin-bottom:10px}
+.card2{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 24px;margin:-18px 16px 0;position:relative}
+.card2 q{display:block;font:italic 500 21px/1.35 var(--serif);quotes:none;white-space:pre-wrap}
+.card2 .sig{margin-top:12px;color:var(--grey);font-size:15px}
+/* после заказа */
+.sp{max-width:760px;padding-block:32px 64px}
+.sp h1{font-size:clamp(32px,4vw,46px);margin-bottom:10px}
+.tl{list-style:none;margin:28px 0;padding:0}
+.tl li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding-bottom:22px;position:relative}
+.tl li::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:1px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl i{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:15px;color:var(--grey);background:var(--bg)}
+.tl li.done i{background:var(--champ);border-color:var(--champ);color:#fff}
+.tl li.now i{border-color:var(--acc);color:var(--acc)}
+.tl b{display:block;font-weight:500}
+.tl span{color:var(--grey);font-size:15px}
+.tl li:not(.done):not(.now) b{color:var(--grey);font-weight:400}
+.ready{background:var(--sand);border-radius:3px;padding:22px}
+.ready .link{font-size:15px;background:#fff;border:1px solid var(--line);padding:10px 12px;border-radius:3px;margin:12px 0;overflow-wrap:anywhere}
+.ready .btns,.sp .btns{display:flex;flex-wrap:wrap;gap:10px}
+.warn{font-size:14px;color:var(--grey);margin-top:16px}
+/* получатель */
+.rv{min-height:calc(100svh - 110px);background:linear-gradient(170deg,var(--choc),var(--night));color:#F6E9D2;position:relative;overflow:hidden;transition:background 1.2s}
+.rv.light{background:var(--bg);color:var(--ink)}
+.rv svg.big{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rv .big path{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:1600;stroke-dashoffset:1600;opacity:.8}
+.rv.drawing .big path{transition:stroke-dashoffset 2s ease;stroke-dashoffset:0}
+.rv.light .big{opacity:.35;transition:opacity 1.2s}
+.stage{position:relative;max-width:620px;margin:0 auto;padding:clamp(32px,6vw,72px) 16px;text-align:center}
+.stage h1{font-size:clamp(34px,5vw,54px);margin-bottom:10px}
+.stage .env{margin:28px auto;max-width:460px;text-align:left}
+.rv.opening .env .flap{transform:rotateX(180deg)}
+.rv.opening .env .seal{opacity:0}
+.cd{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.cd div{min-width:72px}
+.cd b{display:block;font:600 40px/1 var(--serif)}
+.cd span{font-size:14px;opacity:.75}
+.reveal{text-align:left;display:grid;gap:22px}
+.reveal>*{animation:up .8s both}
+.reveal>*:nth-child(2){animation-delay:.25s}
+.reveal>*:nth-child(3){animation-delay:.5s}
+.reveal>*:nth-child(4){animation-delay:.75s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cert{border:1px solid var(--champ);border-radius:4px;padding:24px;background:linear-gradient(180deg,#fff,var(--sand))}
+.cert small{color:var(--acc);font-size:13px}
+.cert h2{font-size:30px;margin:4px 0 8px}
+.cert .code{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--champ);font-size:15px}
+.cert .code b{font-weight:500;letter-spacing:.08em}
+.how{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.how li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}
+.how i{width:34px;height:34px;border-radius:50%;border:1px solid var(--champ);display:grid;place-items:center;font-style:normal;color:var(--acc)}
+.skip{background:none;border:0;color:inherit;opacity:.75;text-decoration:underline;font-size:14px;min-height:44px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:3px;font-size:15px;max-width:min(92vw,520px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+/* подбор за 30 секунд */
+.dlg{position:fixed;inset:0;z-index:70;background:rgba(43,37,48,.45);display:grid;place-items:center;padding:16px}
+.dlg>div{background:var(--bg);border-radius:4px;width:min(560px,100%);padding:28px}
+.dlg h2{font-size:32px;margin-bottom:6px}
+.dlg .n{color:var(--grey);font-size:14px}
+.dlg .opts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.dlg .opts .chip{min-height:48px;font-size:16px}
+.dlg .row{display:flex;justify-content:space-between;gap:12px}
+@media (max-width:1000px){
+  .catalog{grid-template-columns:1fr;gap:18px;padding-top:20px}
+  .side{position:static}
+  .side h3{margin:16px 0 8px}
+  .rub{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .rub::-webkit-scrollbar{display:none}
+  .rub li{flex:none}
+  .rub button{width:auto;border:1px solid var(--line);border-radius:2px;padding:8px 14px;min-height:40px;font-size:15px;white-space:nowrap;gap:8px}
+  .rub button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .rub button.on span:first-child{border:0}
+  .rub button.on .n{color:var(--bg);opacity:.7}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+}
+@media (max-width:900px){
+  nav a.hide{display:none}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people{grid-template-columns:1fr}
+  .join{grid-template-columns:1fr 1fr}
+  .join>div:first-child{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .hero .wrap,.gp,.op,.pp{grid-template-columns:1fr}
+  .hero .peek{display:none}
+  .gp .cv{position:relative;top:0}
+  .prev{position:static;order:-1}
+  .pp .pic{max-width:300px}
+  .stick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(255,253,251,.97);border-top:1px solid var(--line)}
+  .stick .btn{flex:1}
+}
+@media (max-width:600px){
+  .hero .lead,.hero .count,.hero .btns .ghost,.kh,.kinds,.side h3:not(.kh){display:none}
+  .hero h1{font-size:34px}
+  .hero .btns{margin-top:14px}
+  .hero .wrap{padding-block:18px 8px}
+  .catalog{padding-top:8px}
+  nav .btn{padding:10px 14px;font-size:14px}
+  .proto .wrap{font-size:12px}
+  .logo b{font-size:17px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .card h3{font-size:19px}
+  .card p{font-size:14px}
+  .ava{width:36px;height:36px;left:8px;bottom:8px}
+  .badge{top:8px;left:8px;font-size:12px;padding:4px 7px}
+  .price{font-size:16px}
+  .steps{grid-template-columns:1fr}
+  .wants{grid-template-columns:1fr}
+  .frow>span{width:auto}
+  .rhead{flex-direction:column;gap:2px}
+  .person{grid-template-columns:96px 1fr}
+  .person .ph,.person img{width:96px;height:120px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="proto"><div class="wrap">Прототип для согласования, объединённая версия. Подарки с пометкой «образец» и их авторы придуманы для показа. Экраны:
+  <a href="#home" data-v="home">Витрина</a><a href="#gift-gpt" data-v="gift">Подарок</a><a href="#order-gpt" data-v="order">Оформление</a><a href="#status-gpt" data-v="status">После заказа</a><a href="#open-gpt" data-v="open">Получатель</a><a href="#person-sveta" data-v="person">Автор</a></div></div>
+<header><div class="wrap bar">
+  <a class="logo" href="#home"><b>WISDOM</b><span>СОЗВЕЗДИЕ</span></a>
+  <nav><a class="hide" href="#home" data-go="gifts">Подарки</a><a class="hide" href="#home" data-go="authors">Авторы</a><a class="hide" href="#home" data-go="how">Как это работает</a><a class="hide" href="#home" data-go="join">Разместить подарки</a><button class="btn sm" type="button" data-quiz>Подобрать подарок</button></nav>
+</div></header>
+
+<main>
+<section data-view="home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Подарки, за которыми стоят люди</h1>
+      <p class="lead">Массаж и картины, музыка и сертификаты, обучение и наборы FABERLIC от женщин сообщества WISDOM. Выберите подарок за минуту и подарите его именной открыткой.</p>
+      <div class="btns"><button class="btn" type="button" data-quiz>Подобрать за 30 секунд</button><a class="btn ghost" href="#home" data-go="gifts">Смотреть все подарки</a></div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="peek"><div class="env" id="heroEnv"></div></div>
+  </div></div>
+
+  <div class="wrap catalog" id="gifts">
+    <aside class="side">
+      <label class="srch"><span>Что ищете</span><input type="search" id="sq" placeholder="массаж, картина, музыка…" autocomplete="off"></label>
+      <h3>Что подарить</h3>
+      <ul class="rub" id="rubs"></ul>
+      <h3 class="kh">Вид подарка</h3>
+      <div class="kinds" id="kinds"></div>
+    </aside>
+    <div class="res">
+      <div class="frows">
+        <div class="frow" id="fWho"><span>Кому</span></div>
+        <div class="frow" id="fBudget"><span>Бюджет</span></div>
+        <div class="frow" id="fQuick"><span>Успеть</span></div>
+      </div>
+      <div class="rhead"><h2 id="rTitle">Все подарки</h2><span id="rCount"></span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <div class="band sand" id="how"><div class="wrap">
+    <h2>Как это работает</h2>
+    <div class="steps">
+      <div class="step"><i>1</i><div><b>Выберите подарок</b><span>По получателю, бюджету и сроку. У каждого подарка есть автор, с которым можно познакомиться.</span></div></div>
+      <div class="step"><i>2</i><div><b>Напишите поздравление</b><span>Мы соберём из него именную новогоднюю открытку. Можно подарить анонимно.</span></div></div>
+      <div class="step"><i>3</i><div><b>Оплатите автору напрямую</b><span>Автор напишет вам в течение 12 часов. Если не напишет, вопрос решит команда Созвездия.</span></div></div>
+      <div class="step"><i>4</i><div><b>Отправьте ссылку</b><span>Получатель откроет конверт в выбранный день и узнает, как воспользоваться подарком.</span></div></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="authors"><div class="wrap">
+    <h2>Авторы подарков</h2>
+    <p class="sub2">За каждым подарком стоит живой человек из сообщества WISDOM. Познакомьтесь и посмотрите всё, что автор дарит.</p>
+    <div class="people" id="people"></div>
+  </div></div>
+
+  <div class="band sand" id="join"><div class="wrap join">
+    <div><h2 style="margin-bottom:10px">Разместите свои подарки</h2><p style="margin:0 0 18px;color:var(--grey)">Анкета на 10 минут. Карточку соберём сами, заказы будут приходить вам в Telegram.</p><a class="btn" href="#home">Заполнить анкету</a></div>
+    <div class="opt"><b>Бесплатно</b><span>участницам WISDOM</span></div>
+    <div class="opt"><b>$100 за 3 месяца</b><span>партнёрам Созвездия</span></div>
+  </div></div>
+</section>
+
+<section data-view="gift" hidden><div class="wrap" id="giftView"></div></section>
+<section data-view="person" hidden><div class="wrap" id="personView"></div></section>
+<section data-view="order" hidden><div class="wrap" id="orderView"></div></section>
+<section data-view="status" hidden><div class="wrap" id="statusView"></div></section>
+<section data-view="open" hidden><div class="rv" id="openView"></div></section>
+</main>
+
+<footer><div class="wrap"><span>WISDOM · Созвездие · экосистема Екатерины Петерсил</span><span>Каталог работает от ИП Екатерины Петерсил</span></div></footer>
+<div class="stick" id="stick" hidden></div>
+<div class="toast" id="toast" hidden></div>
+<div class="dlg" id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="qTitle"><div></div></div>
+
+<script>
+{
+/* ---------- данные ---------- */
+const A={
+  sveta:{name:'Светлана Устратова',first:'Светлана',g:'Светланы',d:'Светлане',role:'Мастерская ИИ-решений',line:'Собирает для предпринимательниц команду «люди + ИИ» и подбирает подарки FABERLIC под любой повод.',img:'img/sveta.jpg',more:[['Практикум «ИИ-сотрудник за день»','подробнее']]},
+  katya:{name:'Екатерина Петерсил',first:'Екатерина',g:'Екатерины',d:'Екатерине',role:'Основательница WISDOM',line:'Ведёт мастермайнд-сообщество WISDOM для женщин в бизнесе.',img:'img/katya.jpg',more:[]},
+  anna:{name:'Анна Корнеева',first:'Анна',g:'Анны',d:'Анне',role:'Проявленность',line:'Помогает выйти из тени и быть услышанной.',img:'img/anna.jpg',cls:'anna',more:[['Мастермайнд-группа «Проявленность»','подробнее']]},
+  maria:{name:'Мария Вершинина',first:'Мария',g:'Марии',d:'Марии',role:'Массаж и уход за лицом',ini:'МВ',sample:1},
+  olga:{name:'Ольга Даль',first:'Ольга',g:'Ольги',d:'Ольге',role:'Живопись маслом',ini:'ОД',sample:1},
+  elena:{name:'Елена Крылова',first:'Елена',g:'Елены',d:'Елене',role:'Стиль и гардероб',ini:'ЕК',sample:1},
+  darya:{name:'Дарья Соколова',first:'Дарья',g:'Дарьи',d:'Дарье',role:'Ретриты и практики',ini:'ДС',sample:1},
+  irina:{name:'Ирина Полякова',first:'Ирина',g:'Ирины',d:'Ирине',role:'Студия керамики',ini:'ИП',sample:1},
+  ksenia:{name:'Ксения Лебедева',first:'Ксения',g:'Ксении',d:'Ксении',role:'Свечи ручной работы',ini:'КЛ',sample:1},
+  alina:{name:'Алина Ветрова',first:'Алина',g:'Алины',d:'Алине',role:'Музыка на заказ',ini:'АВ',sample:1},
+  marina:{name:'Марина Ковалёва',first:'Марина',g:'Марины',d:'Марине',role:'Бизнес-консультации',ini:'МК',sample:1}
+};
+/* cat: beauty | health | art | home | exp | learn | biz */
+const G=[
+ {id:'gpt',type:'Сертификат',title:'База по GPT: 4 урока, после которых ИИ работает на вас',value:'Человек научится поручать ChatGPT рутину и освободит часы в неделе.',inc:['4 урока на GetCourse','Можно подарить другому человеку'],who:['коллеге','подруге','мужчине','себе'],price:0,old:2700,fmt:'Онлайн',e:1,cat:'biz',a:'sveta',tone:'powder',kw:'gpt чат нейросеть ии обучение урок'},
+ {id:'faberlic',type:'Товар',title:'Подарочный набор FABERLIC под ваш повод',value:'Светлана соберёт набор под человека и бюджет.',inc:['Подбор под получателя','Подарочная упаковка'],who:['маме','подруге','коллеге','мужчине','себе'],price:1500,from:1,fmt:'Доставка',cat:'beauty',a:'sveta',tone:'sand',kw:'фаберлик faberlic набор косметика уход парфюм'},
+ {id:'face',type:'Впечатление',title:'Сияние к Новому году: массаж лица 60 минут',value:'Час тишины только для себя и отдохнувшее лицо перед праздниками.',inc:['Массаж лица 60 минут','Уходовая маска','Травяной чай после процедуры'],who:['маме','подруге','себе'],price:5000,old:6000,fmt:'Вживую · Москва, Хамовники',e:1,valid:6,cat:'beauty',a:'maria',tone:'sand',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'массаж лицо красота уход косметолог'},
+ {id:'art',type:'Товар',title:'Картина-оберег для нового дома',value:'Небольшая картина маслом, которая будет напоминать о вас каждый день.',inc:['Холст 30×40, масло','Подарочная упаковка','Открытка от автора'],who:['маме','подруге','коллеге','мужчине'],price:12000,fmt:'Доставка по России',dl:'24.12',cat:'art',a:'olga',tone:'night',mo:'frame',sample:1,pay:'СБП',ret:'Возврат до отправки',kw:'картина живопись искусство интерьер холст'},
+ {id:'music',type:'Товар',title:'Песня для вас: музыка, написанная под ваш повод',value:'Короткая композиция о человеке и его истории. Файл придёт на почту.',inc:['Композиция 2–3 минуты','Файл в хорошем качестве','Текст открытки к песне'],who:['маме','подруге','мужчине','коллеге'],price:7000,fmt:'Онлайн, файл на почту',e:1,cat:'art',a:'alina',tone:'champ',mo:'music',sample:1,pay:'СБП или карта',ret:'Возврат до начала работы',kw:'музыка песня композитор мелодия звук'},
+ {id:'style',type:'Впечатление',title:'Разбор гардероба онлайн: 10 образов из того, что уже есть',value:'Человек увидит свой шкаф по-новому и перестанет мучиться вопросом, что надеть.',inc:['Созвон 90 минут','10 готовых образов','Список покупок на сезон'],who:['подруге','маме','коллеге','себе'],price:7000,old:9000,fmt:'Онлайн',e:1,valid:6,cat:'beauty',a:'elena',tone:'champ',sample:1,pay:'Карта по ссылке',ret:'Полный возврат до использования',kw:'стиль гардероб одежда образ консультация'},
+ {id:'consult',type:'Впечатление',title:'Разбор вашего дела: 90 минут и план на квартал',value:'Ясная картина, что делать в бизнесе в первую очередь.',inc:['Созвон 90 минут','Письменный план действий','Ответы на вопросы после встречи'],who:['коллеге','подруге','мужчине','себе'],price:8000,fmt:'Онлайн',e:1,valid:6,cat:'biz',a:'marina',tone:'powder',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'бизнес консультация разбор стратегия предприниматель'},
+ {id:'retreat',type:'Впечатление',title:'День тишины за городом',value:'Один день без телефона: практики, прогулка по лесу, баня и ужин у камина.',inc:['Программа с 10:00 до 20:00','Баня и травяной чай','Ужин у камина'],who:['себе','подруге','маме'],price:15000,fmt:'Вживую · Подмосковье',e:1,valid:6,start:'Запись с 11 января',cat:'exp',a:'darya',tone:'night',sample:1,pay:'СБП',ret:'Перенос даты один раз',kw:'ретрит путешествие практика баня отдых'},
+ {id:'ceramics',type:'Сертификат на сумму',title:'Вечер за гончарным кругом',value:'Мастер-класс и чашка, сделанная своими руками.',inc:['Номиналы 3 000, 5 000, 10 000 ₽','Глина, глазурь и обжиг включены'],who:['подруге','коллеге','мужчине','себе'],price:3000,from:1,fmt:'Вживую · Москва',e:1,valid:12,cat:'exp',a:'irina',tone:'powder',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'керамика гончарный мастер-класс творчество'},
+ {id:'candles',type:'Товар',title:'Набор свечей «Зимний сад»',value:'Три соевые свечи с запахом хвои, мандарина и какао.',inc:['3 свечи по 150 мл','Деревянные фитили','Подарочная коробка'],who:['коллеге','подруге','маме'],price:2800,fmt:'Доставка по России',dl:'24.12',left:3,cat:'home',a:'ksenia',tone:'champ',sample:1,pay:'СБП',ret:'Возврат до отправки',kw:'свечи дом уют аромат'},
+ {id:'mm',feed:0,type:'Сертификат',title:'Личная мастермайнд-группа Екатерины на сезон',value:'Сезон в закрытой группе с основательницей сообщества.',inc:['Сезон в личной группе Екатерины'],who:['подруге','себе'],price:350000,fmt:'Онлайн и вживую',cat:'learn',a:'katya',tone:'night',pay:'по договорённости с автором',ret:'Условия уточняет автор',kw:'мастермайнд группа обучение wisdom'}
+];
+const WHO=['всем','маме','подруге','коллеге','мужчине','себе'];
+const BUD=[['any','Любой'],['3000','до 3 000 ₽'],['5000','до 5 000 ₽'],['10000','до 10 000 ₽'],['more','дороже']];
+const QUICK=[['e31','Подарить в последний день'],['d24','Доставка к празднику']];
+const KINDS=[['Товар','Вещь'],['Впечатление','Впечатление'],['Сертификат','Сертификат']];
+const CATS=[['all','Все подарки'],['beauty','Красота и забота'],['health','Здоровье и состояние'],['art','Искусство и музыка'],['home','Дом и уют'],['exp','Впечатления и ретриты'],['learn','Обучение и группы'],['biz','Бизнес и ИИ']];
+const TONE={sand:['#F2EBE4','#E6D8CA','#B9946F'],powder:['#E5EEF3','#D2E1EA','#8EA6B5'],champ:['#EAD9C8','#CFAF95','#8E6B4C'],night:['#3A2920','#2B2530','#F3CC78']};
+const st={who:'всем',bud:'any',q:null,cat:'all',kind:null,s:''};
+let order=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const byId=id=>G.find(g=>g.id===id)||G[0];
+const today=new Date();
+const pad=n=>String(n).padStart(2,'0');
+const fmtD=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();
+function plural(n,f){const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?f[0]:m>=2&&m<=4&&(h<12||h>14)?f[1]:f[2])}
+function rnd(seed){let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647}
+function hash(t){let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))%2147483647;return h}
+const norm=t=>String(t).toLowerCase().replace(/ё/g,'е');
+
+/* ---------- картинки без фото: обложки-созвездия ---------- */
+function sky(seed,w,h,col,n,dust){
+  const r=rnd(seed);let pts=[];for(let i=0;i<n;i++)pts.push([w*(.15+r()*.7),h*(.12+r()*.55)]);
+  pts.sort((a,b)=>a[0]-b[0]);
+  let d='';for(let i=0;i<dust;i++)d+=`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h).toFixed(1)}" r="${(.6+r()*1.3).toFixed(1)}" fill="${col}" opacity="${(.25+r()*.5).toFixed(2)}"/>`;
+  const path='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');
+  if(!n)return d;
+  return d+`<path d="${path}" fill="none" stroke="${col}" stroke-width="1" opacity=".7"/>`+pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" fill="${col}"/>`).join('');
+}
+function motif(g,col){
+  if(g.mo==='music')return `<g fill="none" stroke="${col}" stroke-width="1.4"><path d="M90 300h220M90 316h220M90 332h220M90 348h220M90 364h220"/><ellipse cx="170" cy="348" rx="14" ry="10" fill="${col}" fill-opacity=".25"/><path d="M184 348V280l44 12"/><ellipse cx="236" cy="332" rx="14" ry="10" fill="${col}" fill-opacity=".25"/><path d="M250 332V268"/></g>`;
+  if(g.mo==='frame')return `<g fill="none" stroke="${col}" stroke-width="1.4"><rect x="110" y="270" width="180" height="140"/><rect x="124" y="284" width="152" height="112"/><path d="M124 380l40-44 30 30 28-40 54 54"/><circle cx="244" cy="312" r="9"/></g>`;
+  if(g.type==='Товар')return `<g fill="none" stroke="${col}" stroke-width="1.4"><rect x="140" y="300" width="120" height="100"/><rect x="128" y="272" width="144" height="28"/><path d="M200 272v128M200 272c-30-34-56-10-30 0M200 272c30-34 56-10 30 0"/></g>`;
+  if(g.type==='Впечатление')return `<path d="M228 268a62 62 0 1 0 0 124a50 50 0 1 1 0-124z" fill="none" stroke="${col}" stroke-width="1.4"/>`;
+  return `<g fill="none" stroke="${col}" stroke-width="1.4"><path d="M110 290h180v24a14 14 0 0 0 0 28v24H110v-24a14 14 0 0 0 0-28z"/><path d="M160 290v76" stroke-dasharray="4 5"/></g>`;
+}
+function cover(g){
+  const t=TONE[g.tone],u='c'+g.id+(++cover.n);
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t[0]}"/><stop offset="1" stop-color="${t[1]}"/></linearGradient></defs><rect width="400" height="500" fill="url(#${u})"/>${sky(hash(g.id),400,500,t[2],6,26)}${motif(g,t[2])}</svg>`;
+}
+cover.n=0;
+function ava(a){return a.img?`<span class="ava ${a.cls||''}"><img src="${a.img}" alt=""></span>`:`<span class="ava">${a.ini}</span>`}
+function badge(g){
+  if(g.left===0)return '<span class="badge">Разобрали</span>';
+  if(g.left)return `<span class="badge hot">Осталось ${g.left}</span>`;
+  if(g.dl)return `<span class="badge hot">Доставка, заказ до ${g.dl}</span>`;
+  if(g.start)return `<span class="badge">${g.start}</span>`;
+  if(g.e)return '<span class="badge">Можно подарить 31.12</span>';
+  return '';
+}
+function priceHtml(g,big){
+  const p=g.price===0?'Бесплатно':(g.from?'от ':'')+rub(g.price);
+  return `<div class="price">${g.old?`<s>${rub(g.old)}</s>`:''}${p}${g.sample&&!big?'<small>образец</small>':''}</div>`;
+}
+
+/* ---------- фильтры и поиск ---------- */
+function fitsBase(g,skip){
+  if(g.feed===0)return false;
+  if(st.who!=='всем'&&!g.who.includes(st.who))return false;
+  if(st.bud==='more'&&g.price<=10000)return false;
+  if(st.bud!=='any'&&st.bud!=='more'&&g.price>+st.bud)return false;
+  if(st.q==='e31'&&!g.e)return false;
+  if(st.q==='d24'&&!g.dl)return false;
+  if(skip!=='kind'&&st.kind&&g.type.indexOf(st.kind)!==0)return false;
+  if(st.s){
+    const hay=norm([g.title,g.value,g.type,g.kw,A[g.a].name,A[g.a].role].join(' '));
+    for(const w of norm(st.s).split(/\s+/).filter(Boolean)){if(hay.indexOf(w.length>5?w.slice(0,5):w)<0)return false}
+  }
+  return true;
+}
+const fits=g=>fitsBase(g)&&(st.cat==='all'||g.cat===st.cat);
+function chips(el,list,key){
+  const span=el.firstElementChild.outerHTML;
+  el.innerHTML=span+list.map(([v,l])=>`<button type="button" class="chip${key==='q'?' q':''}${st[key]===v?' on':''}" data-k="${key}" data-v="${v}">${l}</button>`).join('');
+}
+function renderHome(){
+  chips($('#fWho'),WHO.map(w=>[w,w[0].toUpperCase()+w.slice(1)]),'who');
+  chips($('#fBudget'),BUD,'bud');
+  chips($('#fQuick'),QUICK,'q');
+  $('#rubs').innerHTML=CATS.map(([id,l])=>{
+    const n=G.filter(g=>fitsBase(g)&&(id==='all'||g.cat===id)).length;
+    if(n===0&&st.cat!==id)return '';
+    return `<li><button type="button" class="${st.cat===id?'on':''}" data-k="cat" data-v="${id}"><span>${l}</span><span class="n">${n}</span></button></li>`}).join('');
+  $('#kinds').innerHTML=KINDS.map(([v,l])=>`<button type="button" class="chip${st.kind===v?' on':''}" data-k="kind" data-v="${v}">${l}</button>`).join('');
+  const list=G.filter(fits).sort((x,y)=>(y.a==='sveta')-(x.a==='sveta'));
+  const c=CATS.find(c=>c[0]===st.cat);
+  $('#rTitle').textContent=st.cat!=='all'?c[1]:(st.who==='всем'?'Все подарки':'Подарки '+st.who);
+  $('#rCount').textContent=plural(list.length,['подарок','подарка','подарков']);
+  $('#grid').innerHTML=list.length?list.map(giftCard).join(''):
+   '<div class="empty"><b>Под такой запрос подарков пока нет</b>Попробуйте другой бюджет, получателя или слово в поиске.<br><br><button class="btn ghost sm" type="button" data-reset>Сбросить фильтры</button></div>';
+}
+function giftCard(g){const a=A[g.a];return `<a class="card" href="#gift-${g.id}"><div class="cv">${cover(g)}${badge(g)}${ava(a)}</div><div class="type">${g.type} · ${a.name}</div><h3>${g.title}</h3><p>${g.value}</p>${priceHtml(g)}</a>`}
+
+/* ---------- конверт ---------- */
+function envHtml(name,theme,label){
+  const col=theme==='snow'?'#B9946F':theme==='gold'?'#FFFDFB':'#F3CC78';
+  return `<svg class="sky" viewBox="0 0 580 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sky(hash(name+theme)+3,580,400,col,5,40)}</svg><div class="flap"></div><div class="seal">W</div><div class="to"><span>${label||'для тебя подарок'}</span><b>${esc(name||'Имя')}</b></div>`;
+}
+function setEnv(el,name,theme,label){el.className='env'+(theme&&theme!=='night'?' '+theme:'');el.innerHTML=envHtml(name,theme,label)}
+
+/* ---------- страница подарка ---------- */
+function terms(g){
+  const rows=[['Тип',g.type],['Формат',g.fmt]];
+  if(g.dl)rows.push(['Успеть к празднику','заказ до '+g.dl]);
+  if(g.e)rows.push(['Получение','электронный подарок сразу после оплаты']);
+  if(g.valid)rows.push(['Срок действия',g.valid+' месяцев']);
+  if(g.start)rows.push(['Запись',g.start.toLowerCase()]);
+  if(g.pay)rows.push(['Оплата',g.pay+', напрямую автору']);
+  if(g.ret)rows.push(['Возврат',g.ret]);
+  return '<dl class="terms">'+rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')+'</dl>';
+}
+function renderGift(id){
+  const g=byId(id),a=A[g.a];
+  $('#giftView').innerHTML=`<div class="crumb"><a href="#home">← Все подарки</a></div>
+  <div class="gp"><div class="cv">${cover(g)}${badge(g)}</div>
+  <div><div class="type" style="color:var(--acc);font-size:14px">${g.type}${g.sample?' · образец':''}</div><h1>${g.title}</h1><p class="value">${g.value}</p>${priceHtml(g,1)}
+  <div class="buy"><a class="btn" href="#order-${g.id}">Подарить</a><a class="btn ghost" href="#order-${g.id}" data-self>Купить себе</a></div>
+  <div class="blk" style="border-top:1px solid var(--line)"><h3>Автор подарка</h3><a class="author" href="#person-${g.a}">${ava(a)}<div><b>${a.name}</b><span>${a.role}. Познакомиться и посмотреть другие подарки →</span></div></a></div>
+  <div class="blk"><h3>Что входит</h3><ul>${g.inc.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+  <div class="blk"><h3>Кому подойдёт</h3>${g.who.join(', ')}</div>
+  <div class="blk"><h3>Условия</h3>${terms(g)}</div>
+  <div class="wants"><div class="env" id="miniEnv"></div><div><b>Так подарок увидит получатель</b><span>Именной конверт, ваше поздравление и сертификат с инструкцией. Откроется в день, который вы выберете.</span></div></div>
+  </div></div>`;
+  setEnv($('#miniEnv'),'Маша','night');
+  stick(`<div class="price" style="margin:0">${g.price===0?'Бесплатно':(g.from?'от ':'')+rub(g.price)}</div><a class="btn" href="#order-${g.id}">Подарить</a>`);
+}
+
+/* ---------- страница автора: человек за подарком ---------- */
+function renderPerson(id){
+  const a=A[id]||A.sveta,key=A[id]?id:'sveta';
+  const list=G.filter(g=>g.a===key);
+  const pic=a.img?`<img class="${a.cls||''}" src="${a.img}" alt="${a.name}">`:`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="#F2EBE4"/>${sky(hash(key),400,500,'#B9946F',5,26)}</svg><b>${a.ini}</b>`;
+  $('#personView').innerHTML=`<div class="crumb"><a href="#home">← Все подарки</a></div>
+  <div class="pp"><div class="pic">${pic}</div>
+  <div><div class="role">${a.role}${a.sample?' · образец автора':''}</div><h1>${a.name}</h1>
+  ${a.line?`<p class="value">${a.line}</p>`:''}
+  <div class="gridwrap"><h2>${list.length?'Подарки от '+a.g:'Подарки появятся скоро'}</h2>
+  ${list.length?`<div class="grid">${list.map(giftCard).join('')}</div>`:'<p style="color:var(--grey)">Автор готовит карточки подарков.</p>'}</div>
+  ${a.more&&a.more.length?`<div class="more">${a.more.map(m=>`<div><b style="font-weight:400">${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div>`:''}
+  ${a.sample?'<p class="sampleNote">Образец: так будет выглядеть страница автора, когда он разместит подарки в Созвездии.</p>':''}
+  </div></div>`;
+  stick('');
+}
+
+/* ---------- оформление ---------- */
+const TPL=['С Новым годом! Пусть этот подарок станет временем только для тебя.','Благодарю, что ты рядом весь этот год. Обнимаю!','Пусть новый год начнётся с заботы о себе. Люблю тебя!'];
+let selfMode=false;
+function renderOrder(id){
+  const g=byId(id),a=A[g.a];
+  $('#orderView').innerHTML=`<div class="crumb"><a href="#gift-${g.id}">← ${esc(g.title)}</a></div>
+  <div class="op"><form id="of" novalidate>
+    <h1>Оформление подарка</h1><p class="sub">Один экран, около минуты. ${g.price===0?'Подарок бесплатный, ссылка будет готова сразу.':`Оплата ${g.from?'от ':''}${rub(g.price)} напрямую ${a.d} после её сообщения.`}</p>
+    <div class="tabs" role="group" aria-label="Кому покупаете"><button type="button" class="${selfMode?'':'on'}" data-mode="gift">В подарок</button><button type="button" class="${selfMode?'on':''}" data-mode="self">Себе</button></div>
+    <div id="giftFields"${selfMode?' hidden':''}>
+      <div class="f"><label for="oTo">Имя получателя</label><input type="text" id="oTo" maxlength="30" value="Маша" autocomplete="off"><small>Появится на конверте</small></div>
+      <div class="f"><label for="oMsg">Поздравление</label><textarea id="oMsg" maxlength="300">${TPL[0]}</textarea><div class="tpl">${TPL.map((t,i)=>`<button type="button" data-tpl="${i}">Вариант ${i+1}</button>`).join('')}</div></div>
+      <div class="f"><label for="oFrom">Подпись</label><input type="text" id="oFrom" maxlength="40" value="Аня"><label class="check"><input type="checkbox" id="oAnon"> Подарить анонимно</label></div>
+      <div class="f"><label for="oWhen">Когда открыть подарок</label><select id="oWhen"><option value="now">Сразу, как отправлю ссылку</option><option value="ny" selected>31 декабря в 00:00</option><option value="date">Выбрать дату</option></select><input type="date" id="oDate" hidden></div>
+      <div class="f"><span style="font-weight:400">Оформление конверта</span><div class="themes">
+        <label><input type="radio" name="th" value="night" checked><i style="background:linear-gradient(160deg,#3A2920,#2B2530)"></i>Звёздная ночь</label>
+        <label><input type="radio" name="th" value="snow"><i style="background:linear-gradient(160deg,#F3F7FA,#E5EEF3);border:1px solid var(--line)"></i>Снег</label>
+        <label><input type="radio" name="th" value="gold"><i style="background:linear-gradient(160deg,#F6D68C,#CFAF95)"></i>Золото</label></div></div>
+    </div>
+    <div class="f"><label for="oCt">Ваш Telegram или телефон</label><input type="text" id="oCt" placeholder="@username" autocomplete="tel"><small>Сюда напишет ${a.first} и придёт ссылка на подарок</small><small class="err" id="oErr" style="color:#9b2822" hidden>Укажите Telegram или телефон, иначе автор не сможет с вами связаться</small></div>
+    <button class="btn" type="submit" style="width:100%">Оформить${g.price===0?' подарок':' · '+(g.from?'от ':'')+rub(g.price)}</button>
+    <p class="warn">Нажимая кнопку, вы соглашаетесь с условиями каталога и обработкой данных. Платформа не принимает деньги: оплата идёт автору подарка.</p>
+  </form>
+  <div class="prev"><div class="lbl">Так увидит ${selfMode?'подарок вы':'получатель'}</div><div class="env" id="oEnv"></div><div class="card2"><q id="pMsg"></q><div class="sig" id="pSig"></div></div></div></div>`;
+  upd();
+  stick('');
+}
+function vals(){
+  const f=id=>$(id)?$(id).value.trim():'';
+  return {to:selfMode?'Себе':f('#oTo')||'Имя',msg:selfMode?'Подарок самой себе. Ты это заслужила.':f('#oMsg'),from:$('#oAnon')&&$('#oAnon').checked?'От человека, который о тебе думает':f('#oFrom')?'С любовью, '+f('#oFrom'):'',theme:(document.querySelector('input[name=th]:checked')||{}).value||'night',when:f('#oWhen')||'ny',date:f('#oDate'),ct:f('#oCt')};
+}
+function upd(){
+  const v=vals();setEnv($('#oEnv'),selfMode?'Подарок себе':v.to,v.theme,selfMode?'для меня':'');
+  $('#pMsg').textContent=v.msg||'Здесь будет ваше поздравление';$('#pSig').textContent=v.from;
+  if($('#oDate'))$('#oDate').hidden=v.when!=='date';
+}
+function code(n){const r=rnd(Date.now()%100000+n),c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<n;i++)s+=c[Math.floor(r()*c.length)];return s}
+function defOrder(id){return {gid:id,to:'Маша',msg:TPL[0],from:'С любовью, Аня',theme:'night',when:'ny',ct:'@anna',step:1,code:'W-'+code(4),link:code(8),num:String(1000+Math.floor(Math.random()*8999))}}
+function openDate(o){if(o.when==='now')return null;if(o.when==='date'&&o.date)return new Date(o.date+'T00:00');return new Date(today.getFullYear()+(today.getMonth()===0&&today.getDate()<2?0:1),0,1,0,0)}
+
+/* ---------- после заказа ---------- */
+function renderStatus(id){
+  if(!order||order.gid!==id)order=defOrder(id);
+  const g=byId(id),a=A[g.a],o=order,free=g.price===0;
+  const due=new Date(Date.now()+12*3600e3);
+  const steps=free?[['Заказ принят','Номер '+o.num],['Подарок готов','Ссылку можно отправлять']]:
+   [['Заказ принят','Номер '+o.num+'. '+a.first+' уже получила уведомление'],[a.first+' пишет вам',`В Telegram ${esc(o.ct||'')} до ${pad(due.getHours())}:${pad(due.getMinutes())}. Если не напишет, подключится команда Созвездия`],['Оплата',`${g.from?'от ':''}${rub(g.price)} напрямую ${a.d}: ${g.pay||'способ уточнит автор'}`],['Подарок готов','Ссылка появится здесь сразу после оплаты']];
+  const step=free?2:o.step;
+  const done=step>=steps.length;
+  $('#statusView').innerHTML=`<div class="sp"><div class="crumb" style="padding-top:0"><a href="#home">← В каталог</a></div><h1>${done?'Подарок готов':'Заказ принят'}</h1><p style="color:var(--grey);margin:0">${esc(g.title)} · ${o.to==='Себе'?'для вас':'для '+esc(o.to)}</p>
+  <ol class="tl">${steps.map((s,i)=>`<li class="${i<step||done?'done':i===step?'now':''}"><i>${i<step||done?'✓':i+1}</i><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join('')}</ol>
+  ${done?`<div class="ready"><b style="font-weight:500">Ссылка на подарок</b><div class="link">wisdom-sozvezdie/g/${o.link}</div><div class="btns"><a class="btn sm" href="#open-${g.id}">Открыть как получатель</a><button class="btn ghost sm" type="button" data-copy>Скопировать</button><button class="btn ghost sm" type="button" data-toast="В рабочей версии откроется Telegram с готовым сообщением">В Telegram</button><button class="btn ghost sm" type="button" data-toast="В рабочей версии откроется WhatsApp с готовым сообщением">В WhatsApp</button></div><p class="warn">${o.when==='now'?'Получатель откроет подарок сразу.':'До даты открытия получатель увидит конверт и обратный отсчёт.'} Эта страница сохранится, ссылку можно отправить ещё раз.</p></div>`:
+   `<div class="btns"><button class="btn ghost sm" type="button" data-next>Показать следующий шаг (прототип)</button></div><p class="warn">Оплачивайте только после сообщения от ${a.g} из её Telegram. Команда Созвездия реквизиты не присылает.</p>`}
+  </div>`;
+  stick('');
+}
+
+/* ---------- получатель ---------- */
+let cdT=null;
+function renderOpen(id,preview){
+  if(!order||order.gid!==id)order=defOrder(id);
+  const o=order,v=$('#openView');
+  clearInterval(cdT);v.className='rv';
+  const od=openDate(o),wait=preview==='wait';
+  const fromTxt=o.from?(o.from.indexOf('С любовью, ')===0?'От кого: '+o.from.replace('С любовью, ',''):o.from):'От человека, который о тебе думает';
+  v.innerHTML=`<svg class="big" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M140 160 L330 90 L520 210 L700 120 L880 240 L1060 150"/><path d="M220 560 L420 470 L600 590 L820 500 L1000 610"/>${sky(42,1200,700,'#F3CC78',0,70)}</svg>
+  <div class="stage" id="stage"><h1>${o.to==='Себе'?'Ваш подарок':esc(o.to)+', для тебя подарок'}</h1><p style="opacity:.8;margin:0">${esc(fromTxt)} · WISDOM Созвездие</p>
+  <div class="env" id="rEnv"></div>
+  ${wait&&od?`<p style="margin:0">Подарок откроется ${pad(od.getDate())}.${pad(od.getMonth()+1)} в 00:00</p><div class="cd" id="cd"></div><button class="skip" type="button" data-wait="0">Показать, как он откроется</button>`:
+   `<button class="btn" type="button" id="openBtn">Открыть подарок</button><br><button class="skip" type="button" data-wait="1">Как выглядит до даты открытия</button>`}</div>`;
+  setEnv($('#rEnv'),o.to,o.theme);
+  if(wait&&od){const tick=()=>{const s=Math.max(0,(od-new Date())/1e3);$('#cd').innerHTML=[[Math.floor(s/86400),['день','дня','дней']],[Math.floor(s%86400/3600),['час','часа','часов']],[Math.floor(s%3600/60),['минута','минуты','минут']]].map(([n,f])=>`<div><b>${n}</b><span>${plural(n,f).split(' ')[1]}</span></div>`).join('')};tick();cdT=setInterval(tick,30000)}
+  stick('');
+}
+function unwrap(){
+  const g=byId(order.gid),a=A[g.a],o=order,v=$('#openView');
+  const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  v.classList.add('opening','drawing');
+  setTimeout(()=>{
+    v.classList.add('light');
+    const till=new Date(today);till.setMonth(till.getMonth()+(g.valid||6));
+    const how=g.type==='Товар'?['Нажми «Получить подарок»','Напиши '+a.d+(g.dl?' адрес доставки':' и договорись о получении'),(g.dl?'Жди посылку к Новому году':'Подарок придёт, как только автор его подготовит')]:['Нажми «Записаться»','Назови код '+o.code,'Выбери удобное время вместе с автором подарка'];
+    $('#stage').innerHTML=`<div class="reveal">
+      <div class="card2" style="margin:0"><q>${esc(o.msg)}</q><div class="sig">${esc(o.from||'От человека, который о тебе думает')}</div></div>
+      <div class="cert"><small>${g.type} · WISDOM Созвездие</small><h2>${g.title}</h2><div>${g.value}</div><div class="code"><span>Код <b>${o.code}</b></span><span>${g.valid?'Действует до '+fmtD(till):'Срок уточнит автор'}</span></div></div>
+      <div><b style="font-weight:500">Как воспользоваться</b><ol class="how" style="margin-top:10px">${how.map((h,i)=>`<li><i>${i+1}</i><span>${h}</span></li>`).join('')}</ol>
+        <div class="btns" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><button class="btn" type="button" data-toast="Откроется чат ${a.g} с текстом: «Здравствуйте! У меня подарок из Созвездия, код ${o.code}»">${g.type==='Товар'?'Получить подарок':'Записаться'}</button><button class="btn ghost" type="button" data-toast="В рабочей версии скачается сертификат PDF">Сохранить сертификат</button></div></div>
+      <a class="author" href="#person-${g.a}" style="border-top:1px solid var(--line);padding-top:18px">${ava(a)}<div><span>Твой подарок создала</span><b>${a.name}</b><span>${a.role}. Познакомиться →</span></div></a>
+      <div style="text-align:center;padding-top:8px"><p style="color:var(--grey);margin:0 0 12px">Хочешь ответить подарком?</p><a class="btn ghost" href="#home">Подарить в ответ</a></div>
+    </div>`;
+    scrollTo({top:0,behavior:fast?'auto':'smooth'});
+  },fast?0:2300);
+}
+function stick(h){const s=$('#stick');s.innerHTML=h;s.hidden=!h}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3800)}
+
+/* ---------- подбор за 30 секунд ---------- */
+const Q=[['Кому подарок?',WHO.slice(1).map(w=>[w,w[0].toUpperCase()+w.slice(1)]),'who'],['Какой бюджет?',BUD.slice(1),'bud'],['Что человек любит?',[['beauty','Красоту и заботу'],['art','Искусство и музыку'],['home','Дом и уют'],['exp','Впечатления'],['learn','Развитие'],['biz','Дело и ИИ']],'cat']];
+let qi=0;
+function quiz(){const d=$('#quiz'),q=Q[qi];d.hidden=false;d.firstElementChild.innerHTML=`<div class="n">Вопрос ${qi+1} из 3</div><h2 id="qTitle">${q[0]}</h2><div class="opts">${q[1].map(([v,l])=>`<button class="chip" type="button" data-qa="${v}">${l}</button>`).join('')}</div><div class="row"><button class="skip" type="button" data-qskip>${qi<2?'Пропустить':'Показать подарки'}</button><button class="skip" type="button" data-qclose>Закрыть</button></div>`;d.querySelector('.chip').focus()}
+function quizDone(){$('#quiz').hidden=true;qi=0;location.hash='home';renderHome();setTimeout(()=>$('#gifts').scrollIntoView({behavior:'smooth'}),50)}
+
+/* ---------- маршрутизация ---------- */
+function route(){
+  const h=location.hash.slice(1)||'home';const m=h.match(/^(gift|order|status|open|person)-([a-z0-9]+)$/);const view=m?m[1]:'home';
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==view);
+  document.querySelectorAll('.proto a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  clearInterval(cdT);
+  if(view==='home'){renderHome();stick('')}
+  if(view==='gift')renderGift(m[2]);
+  if(view==='person')renderPerson(m[2]);
+  if(view==='order')renderOrder(m[2]);
+  if(view==='status')renderStatus(m[2]);
+  if(view==='open')renderOpen(m[2]);
+  if(view!=='home'||!route.keep)scrollTo(0,0);route.keep=false;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.k){
+    const k=t.dataset.k,v=t.dataset.v;
+    if(k==='who'||k==='cat')st[k]=v;
+    else if(k==='bud')st.bud=st.bud===v?'any':v;
+    else st[k]=st[k]===v?null:v;
+    renderHome();
+  }
+  if(t.hasAttribute('data-reset')){Object.assign(st,{who:'всем',bud:'any',q:null,cat:'all',kind:null,s:''});$('#sq').value='';renderHome()}
+  if(t.dataset.go){e.preventDefault();if(location.hash&&location.hash!=='#home'){route.keep=true;location.hash='home'}setTimeout(()=>document.getElementById(t.dataset.go).scrollIntoView({behavior:'smooth'}),30)}
+  if(t.hasAttribute('data-quiz')){qi=0;quiz()}
+  if(t.dataset.qa){st[Q[qi][2]]=t.dataset.qa;if(++qi<3)quiz();else quizDone()}
+  if(t.hasAttribute('data-qskip')){if(++qi<3)quiz();else quizDone()}
+  if(t.hasAttribute('data-qclose')){$('#quiz').hidden=true;qi=0}
+  if(t.hasAttribute('data-self'))selfMode=true;
+  if(t.matches('.buy .btn:not([data-self]),.stick .btn'))selfMode=false;
+  if(t.dataset.mode){selfMode=t.dataset.mode==='self';const id=location.hash.split('-')[1];const keep=$('#oCt').value;renderOrder(id);$('#oCt').value=keep}
+  if(t.dataset.tpl){$('#oMsg').value=TPL[t.dataset.tpl];upd()}
+  if(t.hasAttribute('data-next')){order.step++;renderStatus(order.gid)}
+  if(t.hasAttribute('data-copy')){const s='https://wisdom-sozvezdie/g/'+order.link;(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('Ссылка скопирована'),()=>toast('Скопируйте ссылку вручную'))}
+  if(t.dataset.toast)toast(t.dataset.toast);
+  if(t.dataset.wait)renderOpen(order.gid,t.dataset.wait==='1'?'wait':null);
+  if(t.id==='openBtn')unwrap();
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='sq'){st.s=e.target.value.trim();renderHome()}
+  if(e.target.closest('#of')){upd();if(e.target.id==='oCt')$('#oErr').hidden=true}
+});
+document.addEventListener('change',e=>{if(e.target.closest('#of'))upd()});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='of')return;e.preventDefault();
+  const v=vals();if(!v.ct){$('#oErr').hidden=false;$('#oCt').focus();return}
+  const id=location.hash.split('-')[1];
+  order={gid:id,to:v.to,msg:v.msg,from:v.from,theme:v.theme,when:v.when,date:v.date,ct:v.ct,step:1,code:'W-'+code(4),link:code(8),num:String(1000+Math.floor(Math.random()*8999))};
+  location.hash='status-'+id;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#quiz').hidden){$('#quiz').hidden=true;qi=0}});
+const ny=new Date(today.getFullYear()+1,0,1),days=Math.ceil((ny-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5);
+$('#count').innerHTML=`<span>До Нового года <b>${plural(days,['день','дня','дней'])}</b></span><span>Доставка по России успевает при заказе <b>до 24.12</b></span><span>Электронный подарок <b>до 31.12</b></span>`;
+setEnv($('#heroEnv'),'Маша','night');
+$('#people').innerHTML=['katya','sveta','anna'].map(k=>{const a=A[k],n=G.filter(g=>g.a===k).length;
+  return `<a class="person" href="#person-${k}"><div class="ph"><img class="${a.cls||''}" src="${a.img}" alt="${a.name}"></div><div><small>${a.role}</small><b>${a.name}</b><p>${a.line}</p><em>${n?'Подарки автора · '+n:'Страница автора'} →</em></div></a>`}).join('');
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
