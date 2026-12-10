@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>WISDOM · Созвездие. Подарки, за которыми стоят люди</title>
+<title>WISDOM · Созвездие. Проверенные подарки от женщин WISDOM</title>
 <meta name="description" content="Подарки от женщин сообщества WISDOM: впечатления, вещи, сертификаты. Выберите за минуту и подарите именной открыткой.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -332,7 +332,7 @@ textarea{min-height:110px;resize:vertical}
 <section data-view="home">
   <div class="hero"><div class="wrap">
     <div>
-      <h1>Подарки, за которыми стоят люди</h1>
+      <h1>Проверенные подарки от женщин WISDOM</h1>
       <p class="lead">Массаж и картины, музыка и сертификаты, обучение и наборы FABERLIC от женщин сообщества WISDOM. Выберите подарок за минуту и подарите его именной открыткой.</p>
       <div class="btns"><button class="btn" type="button" data-quiz>Подобрать за 30 секунд</button><a class="btn ghost" href="#home" data-go="gifts">Смотреть все подарки</a></div>
       <div class="count" id="count"></div>
@@ -389,7 +389,7 @@ textarea{min-height:110px;resize:vertical}
   </div></div>
 
   <div class="band" id="join"><div class="wrap join">
-    <div><h2 style="margin-bottom:10px">Разместите свои подарки</h2><p style="margin:0 0 18px;color:var(--grey)">Анкета на 10 минут. Карточку соберём сами, заказы будут приходить вам в Telegram.</p><a class="btn" href="#home">Заполнить анкету</a></div>
+    <div><h2 style="margin-bottom:10px">Разместите свои подарки</h2><p style="margin:0 0 18px;color:var(--grey)">Расскажите о себе и своих подарках. Скачайте заполненную анкету и отправьте её редактору каталога.</p><a class="btn" href="../anketa.html">Заполнить анкету</a></div>
     <div class="opt"><b>Бесплатно</b><span>участницам WISDOM</span></div>
     <div class="opt"><b>$100 за 3 месяца</b><span>партнёрам Созвездия</span></div>
   </div></div>
@@ -435,7 +435,7 @@ const G=[
  {id:'retreat',fm:['live'],type:'Впечатление',title:'День тишины за городом',value:'Один день без телефона: практики, прогулка по лесу, баня и ужин у камина.',inc:['Программа с 10:00 до 20:00','Баня и травяной чай','Ужин у камина'],who:['себе','подруге','маме'],price:15000,fmt:'Вживую · Подмосковье',e:1,valid:6,start:'Запись с 11 января',cat:'exp',a:'darya',tone:'night',sample:1,pay:'СБП',ret:'Перенос даты один раз',kw:'ретрит путешествие практика баня отдых'},
  {id:'ceramics',fm:['live'],type:'Сертификат на сумму',title:'Вечер за гончарным кругом',value:'Мастер-класс и чашка, сделанная своими руками.',inc:['Номиналы 3 000, 5 000, 10 000 ₽','Глина, глазурь и обжиг включены'],who:['подруге','коллеге','мужчине','себе'],price:3000,from:1,fmt:'Вживую · Москва',e:1,valid:12,cat:'exp',a:'irina',tone:'powder',sample:1,pay:'СБП или карта',ret:'Полный возврат до использования',kw:'керамика гончарный мастер-класс творчество'},
  {id:'candles',type:'Товар',title:'Набор свечей «Зимний сад»',value:'Три соевые свечи с запахом хвои, мандарина и какао.',inc:['3 свечи по 150 мл','Деревянные фитили','Подарочная коробка'],who:['коллеге','подруге','маме'],price:2800,fmt:'Доставка по России',dl:'24.12',left:3,cat:'home',a:'ksenia',tone:'champ',sample:1,pay:'СБП',ret:'Возврат до отправки',kw:'свечи дом уют аромат'},
- {id:'mm',fm:['online','live'],feed:0,type:'Сертификат',title:'Личная мастермайнд-группа Екатерины на сезон',value:'Сезон в закрытой группе с основательницей сообщества.',inc:['Сезон в личной группе Екатерины'],who:['подруге','себе'],price:350000,fmt:'Онлайн и вживую',cat:'learn',a:'katya',tone:'night',pay:'по договорённости с автором',ret:'Условия уточняет автор',kw:'мастермайнд группа обучение wisdom'},
+ {id:'mm',fm:['online','live'],feed:0,type:'Сертификат',title:'Личная мастермайнд-группа Екатерины на сезон',value:'Сезон в закрытой группе с основательницей сообщества.',inc:['Сезон в личной группе Екатерины'],who:['подруге','себе'],price:null,fmt:'Онлайн и вживую',cat:'learn',a:'katya',tone:'night',pay:'по договорённости с автором',ret:'Условия уточняет автор',kw:'мастермайнд группа обучение wisdom'},
  {id:'dusha',fm:['online'],type:'Эфир',title:'Эфир «Душевное утро»',value:'Подарите себе или кому-то проявленность на взрослую платежеспособную аудиторию.',inc:['Эфир «Душевное утро»'],who:['себе','подруге','коллеге'],price:90000,fmt:'Онлайн',cat:'learn',a:'katya',tone:'champ',pay:'по договорённости с автором',ret:'Условия уточняет автор',kw:'эфир душевное утро проявленность аудитория продвижение'}
 ];
 const WHO=['всем','маме','подруге','коллеге','мужчине','себе'];
@@ -490,8 +490,13 @@ function badge(g){
   if(g.e)return '<span class="badge">Можно подарить 31.12</span>';
   return '';
 }
+function priceLabel(g){
+  if(g.price===null)return '';
+  return g.price===0?'Бесплатно':(g.from?'от ':'')+rub(g.price);
+}
 function priceHtml(g,big){
-  const p=g.price===0?'Бесплатно':(g.from?'от ':'')+rub(g.price);
+  const p=priceLabel(g);
+  if(!p)return '';
   return `<div class="price">${g.old?`<s>${rub(g.old)}</s>`:''}${p}${g.sample&&!big?'<small>образец</small>':''}</div>`;
 }
 
@@ -499,6 +504,7 @@ function priceHtml(g,big){
 function fitsBase(g,skip){
   if(g.feed===0)return false;
   if(st.who!=='всем'&&!g.who.includes(st.who))return false;
+  if(st.bud!=='any'&&g.price===null)return false;
   if(st.bud==='more'&&g.price<=10000)return false;
   if(st.bud!=='any'&&st.bud!=='more'&&g.price>+st.bud)return false;
   if(st.fm&&!(g.fm||[]).includes(st.fm))return false;
@@ -566,7 +572,8 @@ function renderGift(id){
   <div class="wants"><div class="env" id="miniEnv"></div><div><b>Так подарок увидит получатель</b><span>Именной конверт, ваше поздравление и сертификат с инструкцией. Откроется в день, который вы выберете.</span></div></div>
   </div></div>`;
   setEnv($('#miniEnv'),'Маша','night');
-  stick(`<div class="price" style="margin:0">${g.price===0?'Бесплатно':(g.from?'от ':'')+rub(g.price)}</div><a class="btn" href="#order-${g.id}">Подарить</a>`);
+  const price=priceLabel(g);
+  stick(`${price?`<div class="price" style="margin:0">${price}</div>`:''}<a class="btn" href="#order-${g.id}">Подарить</a>`);
 }
 
 /* ---------- страница автора: человек за подарком ---------- */
@@ -590,10 +597,15 @@ function renderPerson(id){
 const TPL=['С Новым годом! Пусть этот подарок станет временем только для тебя.','Благодарю, что ты рядом весь этот год. Обнимаю!','Пусть новый год начнётся с заботы о себе. Люблю тебя!'];
 let selfMode=false;
 function renderOrder(id){
-  const g=byId(id),a=A[g.a];
+  const g=byId(id),a=A[g.a],price=priceLabel(g);
+  const payment=g.price===0
+    ? 'Подарок бесплатный, ссылка будет готова сразу.'
+    : price
+      ? `Оплата ${price} напрямую ${a.d} после её сообщения.`
+      : `${a.first} сообщит стоимость и условия оплаты.`;
   $('#orderView').innerHTML=`<div class="crumb"><a href="#gift-${g.id}">← ${esc(g.title)}</a></div>
   <div class="op"><form id="of" novalidate>
-    <h1>Оформление подарка</h1><p class="sub">Один экран, около минуты. ${g.price===0?'Подарок бесплатный, ссылка будет готова сразу.':`Оплата ${g.from?'от ':''}${rub(g.price)} напрямую ${a.d} после её сообщения.`}</p>
+    <h1>Оформление подарка</h1><p class="sub">Один экран, около минуты. ${payment}</p>
     <div class="tabs" role="group" aria-label="Кому покупаете"><button type="button" class="${selfMode?'':'on'}" data-mode="gift">В подарок</button><button type="button" class="${selfMode?'on':''}" data-mode="self">Себе</button></div>
     <div id="giftFields"${selfMode?' hidden':''}>
       <div class="f"><label for="oTo">Имя получателя</label><input type="text" id="oTo" maxlength="30" value="Маша" autocomplete="off"><small>Появится на конверте</small></div>
@@ -606,7 +618,7 @@ function renderOrder(id){
         <label><input type="radio" name="th" value="gold"><i style="background:linear-gradient(160deg,#F6D68C,#CFAF95)"></i>Золото</label></div></div>
     </div>
     <div class="f"><label for="oCt">Ваш Telegram или телефон</label><input type="text" id="oCt" placeholder="@username" autocomplete="tel"><small>Сюда напишет ${a.first} и придёт ссылка на подарок</small><small class="err" id="oErr" style="color:#9b2822" hidden>Укажите Telegram или телефон, иначе автор не сможет с вами связаться</small></div>
-    <button class="btn" type="submit" style="width:100%">Оформить${g.price===0?' подарок':' · '+(g.from?'от ':'')+rub(g.price)}</button>
+    <button class="btn" type="submit" style="width:100%">Оформить${!price||g.price===0?' подарок':' · '+price}</button>
     <p class="warn">Нажимая кнопку, вы соглашаетесь с условиями каталога и обработкой данных. Платформа не принимает деньги: оплата идёт автору подарка.</p>
   </form>
   <div class="prev"><div class="lbl">Так увидит ${selfMode?'подарок вы':'получатель'}</div><div class="env" id="oEnv"></div><div class="card2"><q id="pMsg"></q><div class="sig" id="pSig"></div></div></div></div>`;
@@ -630,9 +642,13 @@ function openDate(o){if(o.when==='now')return null;if(o.when==='date'&&o.date)re
 function renderStatus(id){
   if(!order||order.gid!==id)order=defOrder(id);
   const g=byId(id),a=A[g.a],o=order,free=g.price===0;
+  const price=priceLabel(g);
+  const payment=price
+    ? `${price} напрямую ${a.d}: ${g.pay||'способ уточнит автор'}`
+    : `${a.first} сообщит стоимость и способ оплаты.`;
   const due=new Date(Date.now()+12*3600e3);
   const steps=free?[['Заказ принят','Номер '+o.num],['Подарок готов','Ссылку можно отправлять']]:
-   [['Заказ принят','Номер '+o.num+'. '+a.first+' уже получила уведомление'],[a.first+' пишет вам',`В Telegram ${esc(o.ct||'')} до ${pad(due.getHours())}:${pad(due.getMinutes())}. Если не напишет, подключится команда Созвездия`],['Оплата',`${g.from?'от ':''}${rub(g.price)} напрямую ${a.d}: ${g.pay||'способ уточнит автор'}`],['Подарок готов','Ссылка появится здесь сразу после оплаты']];
+   [['Заказ принят','Номер '+o.num+'. '+a.first+' уже получила уведомление'],[a.first+' пишет вам',`В Telegram ${esc(o.ct||'')} до ${pad(due.getHours())}:${pad(due.getMinutes())}. Если не напишет, подключится команда Созвездия`],['Оплата',payment],['Подарок готов','Ссылка появится здесь сразу после оплаты']];
   const step=free?2:o.step;
   const done=step>=steps.length;
   $('#statusView').innerHTML=`<div class="sp"><div class="crumb" style="padding-top:0"><a href="#home">← В каталог</a></div><h1>${done?'Подарок готов':'Заказ принят'}</h1><p style="color:var(--grey);margin:0">${esc(g.title)} · ${o.to==='Себе'?'для вас':'для '+esc(o.to)}</p>
